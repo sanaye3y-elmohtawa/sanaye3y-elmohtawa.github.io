@@ -326,6 +326,8 @@
     '  #work .case-samples{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}',
     '  #work .case-samples figure{max-width:100%!important;width:100%!important;margin:0!important}',
     '  #work .case-samples img{width:100%!important;height:auto!important}',
+    '  #work .work-intro .wl-l{padding-left:0!important}',
+    '  #work .work-intro .wl-dot{position:static!important;display:inline-block!important;vertical-align:baseline!important;width:.2em!important;height:.2em!important;margin:0 .5em 0 0!important}',
     '  #work .work-intro{position:static!important;top:auto!important;height:auto!important;min-height:0!important;margin-bottom:26px!important}',
     '  #work .work-intro .wl-stack{margin-bottom:14px!important}',
     '}',
