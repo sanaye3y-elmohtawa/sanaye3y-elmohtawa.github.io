@@ -810,6 +810,7 @@
     fig.style.setProperty('top', kypos.toFixed(1) + 'px', 'important');
     fig.style.setProperty('transform', 'none', 'important');
     poe = (sy < 60) ? Math.max(0, sy / 60) : 1;
+    if (window.innerWidth <= 860) poe = poe * (1 - Math.max(0, Math.min(1, (sy - 520) / 120)));
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
     window.__introP = q;
