@@ -762,7 +762,8 @@
       if (oh && geo.fs) oh.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
       if (op && geo.fp) op.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
       /* hand over to the real corner badge as the name lands on it */
-      var fo = 1 - Math.max(0, Math.min(1, (e - 0.78) / 0.22));
+      var mob0 = window.innerWidth <= 860;
+      var fo = mob0 ? (1 - Math.max(0, Math.min(1, sy / 170))) : (1 - Math.max(0, Math.min(1, (e - 0.78) / 0.22)));
       own.style.setProperty('opacity', '1', 'important');
       [].slice.call(own.querySelectorAll('h1,p')).forEach(function (el) {
         el.style.setProperty('opacity', fo.toFixed(3), 'important');
