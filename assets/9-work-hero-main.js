@@ -300,6 +300,9 @@
   var CSS = [
     /* ---- 1. intro ---- */
     '#name{min-height:200svh!important;position:relative!important}',
+    '.topbar{justify-content:flex-end!important}',
+    '.topbar .brand{opacity:0;transition:opacity .3s ease}',
+    '.topbar .brand.on{opacity:1}',
     '#name .name-page-in{position:sticky!important;top:0!important;height:100svh!important;overflow:hidden!important}',
     '#name .open-lockup{will-change:transform;transform-origin:50% 50%}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
@@ -443,8 +446,6 @@
 
   /* ---- 2. the dark portraits give way to the coffee photo ---- */
   function swapPhotos() {
-    var a = document.querySelector('#top .open-photo img');
-    if (a && a.getAttribute('src') !== COFFEE) a.setAttribute('src', COFFEE);
     var b = document.querySelector('#work .work-intro .intro-photo img');
     if (b && b.getAttribute('src') !== COFFEE) b.setAttribute('src', COFFEE);
     var c = document.querySelector('#contact .contact-photo img');
@@ -614,7 +615,8 @@
       var f = document.createElement('figure');
       f.className = 'name-orange';
       var im = document.createElement('img');
-      im.src = ORANGE;
+      var src = document.querySelector('#top .open-photo img');
+      im.src = src ? src.getAttribute('src') : '/assets/me-chess-D_fOcoEw.jpg';
       im.alt = 'Mustafa Mahmoud';
       f.appendChild(im);
       pin.appendChild(f);
@@ -628,15 +630,22 @@
     if (prev) lock.style.setProperty('transform', prev, prevPrio || 'important');
     else lock.style.removeProperty('transform');
     var vw = window.innerWidth, vh = window.innerHeight;
-    var s1 = vw < 860 ? 0.34 : 0.42;
+    var brand = document.querySelector('.topbar .brand');
+    var br = brand ? brand.getBoundingClientRect() : null;
     var lw = lr.width, lh = lr.height;
     var lcx = lr.left - pr.left + lw / 2;
     var lcy = lr.top - pr.top + lh / 2;
+    var s1 = br && br.width ? Math.min(0.5, Math.max(0.12, br.width / lw)) : (vw < 860 ? 0.34 : 0.42);
+    var tcx = br ? (br.left - pr.left + br.width / 2) : (pr.width - 30 - (lw * s1) / 2);
+    var tcy = br ? (br.top - pr.top + br.height / 2) : 92;
     geo = {
       vw: vw, vh: vh, s1: s1, pinW: pr.width, pinH: pr.height,
       fw: fig.offsetWidth, fh: fig.offsetHeight,
-      dx: (pr.width - 30 - (lw * s1) / 2) - lcx,
-      dy: (92 + (lh * s1) / 2) - lcy
+      dx: tcx - lcx,
+      dy: tcy - lcy,
+      cornerW: vw < 860 ? 92 : 132,
+      cx: vw < 860 ? 18 : 30,
+      cy: vw < 860 ? 84 : 96
     };
   }
 
@@ -657,11 +666,14 @@
     var market = name.querySelector('.open-market');
     if (titles) titles.style.setProperty('opacity', String(1 - e), 'important');
     if (market) market.style.setProperty('opacity', String(1 - e), 'important');
-    var q = Math.max(0, Math.min(1, (sy - 0.36 * vh) / (0.42 * vh)));
+    var brand = document.querySelector('.topbar .brand');
+    if (brand) brand.classList.toggle('on', e > 0.9);
+    var q = Math.max(0, Math.min(1, (sy - 0.30 * vh) / (0.42 * vh)));
     var qe = q * q * (3 - 2 * q);
-    var k = 1 - 0.58 * qe;
+    var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
+    var k = 1 - (1 - kt) * qe;
     var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH + 60;
-    var x1 = 30, y1 = 96;
+    var x1 = geo.cx, y1 = geo.cy;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
     fig.style.setProperty('transform', 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')', 'important');
