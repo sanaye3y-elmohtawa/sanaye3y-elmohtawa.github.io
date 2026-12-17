@@ -40,6 +40,10 @@
     '  -webkit-mask-image:none!important;mask-image:none!important;',
     '  mix-blend-mode:normal!important;opacity:1!important;',
     '}',
+    /* the intro screen sits on the same paper as the cards */
+    '#work .work-intro{background:#f4efec!important}',
+    '#work .work-intro::before,#work .work-intro::after{display:none!important}',
+    '#work .work-intro .work-lede .kw{opacity:1!important;color:inherit!important}',
     /* display type */
     '#work .work-intro .wl-stack{',
     '  grid-column:2!important;',
