@@ -319,12 +319,12 @@
     '#top .kw{opacity:1!important;color:inherit!important}',
 
     /* ---- 3. the statement block ---- */
-    '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:4.4em!important}',
+    '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:4.9em!important}',
     '#work .work-intro .wl-stage .wl-l{',
     '  position:absolute!important;left:0!important;right:0!important;top:0!important;',
     '  margin:0!important;padding:0!important;',
     '  display:block!important;white-space:normal!important;overflow-wrap:break-word!important;',
-    '  padding-left:.72em!important;text-indent:-.72em!important;',
+    '  padding-left:.72em!important;text-indent:-.72em!important;font-size:.9em!important;',
     '  opacity:0;transform:translate3d(0,14px,0);',
     '  transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);',
     '}',
@@ -466,12 +466,25 @@
     coda.appendChild(last);
     stack.appendChild(stage);
     stack.appendChild(coda);
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var els = [].slice.call(stage.children), idx = 0;
+    var els = [].slice.call(stage.children);
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(k) {
+      els.forEach(function (el, i) {
+        if (reduced) {
+          el.style.setProperty('opacity', '1', 'important');
+          el.style.setProperty('transform', 'none', 'important');
+          return;
+        }
+        el.style.setProperty('opacity', i === k ? '1' : '0', 'important');
+        el.style.setProperty('transform', i === k ? 'none' : 'translate3d(0,14px,0)', 'important');
+      });
+    }
+    show(0);
+    if (reduced) return;
+    var idx = 0;
     setInterval(function () {
-      els[idx].classList.remove('is-on');
       idx = (idx + 1) % els.length;
-      els[idx].classList.add('is-on');
+      show(idx);
     }, 3400);
   }
 
