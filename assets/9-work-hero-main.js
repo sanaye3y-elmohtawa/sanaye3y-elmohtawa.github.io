@@ -315,7 +315,7 @@
     '#name #lk2 p{margin:26px 0 0!important;text-align:center!important;letter-spacing:.34em!important;text-transform:uppercase!important}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
     '#name .name-orange{',
-    '  position:absolute!important;left:96px!important;top:531px!important;',
+    '  position:fixed!important;left:96px!important;top:634px!important;',
     '  width:min(36vw,330px)!important;height:min(36vw,330px)!important;aspect-ratio:1/1!important;',
     '  margin:0!important;border-radius:20px!important;overflow:hidden!important;',
     '  box-shadow:0 30px 70px rgba(20,17,15,.22)!important;',
@@ -777,10 +777,9 @@
     var tgt = Math.min(1, 49 / boxW);
     var ps = 0.55 + (tgt - 0.55) * poe;
     var pinTop = pinEl ? pinEl.getBoundingClientRect().top : 73;
-    var pinLeft = pinEl ? pinEl.getBoundingClientRect().left : 0;
     var wantLeft = (window.innerWidth <= 860) ? 18 : 96;
-    fig.style.setProperty('top', (634 - sy - pinTop).toFixed(1) + 'px', 'important');
-    fig.style.setProperty('left', (wantLeft - pinLeft).toFixed(1) + 'px', 'important');
+    fig.style.setProperty('top', (634 - sy).toFixed(1) + 'px', 'important');
+    fig.style.setProperty('left', wantLeft + 'px', 'important');
     fig.style.setProperty('transform', 'scale(' + ps.toFixed(4) + ')', 'important');
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
