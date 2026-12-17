@@ -315,7 +315,7 @@
     '#name #lk2 p{margin:26px 0 0!important;text-align:center!important;letter-spacing:.34em!important;text-transform:uppercase!important}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
     '#name .name-orange{',
-    '  position:absolute!important;left:96px!important;top:calc(100svh - 179px)!important;',
+    '  position:absolute!important;left:0!important;top:0!important;',
     '  width:min(36vw,330px)!important;height:min(36vw,330px)!important;aspect-ratio:1/1!important;',
     '  margin:0!important;border-radius:20px!important;overflow:hidden!important;',
     '  box-shadow:0 30px 70px rgba(20,17,15,.22)!important;',
@@ -324,7 +324,6 @@
     '  z-index:2!important;',
     '}',
     '#name .name-orange img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}',
-    '@media (max-width:860px){#name .name-orange{left:18px!important;top:calc(100svh - 150px)!important}}',
 
     /* ---- 2. no word jitter anywhere ---- */
     '.kw{transform:none!important;translate:none!important;animation:none!important;transition:none!important}',
@@ -642,7 +641,7 @@
       im.src = src ? src.getAttribute('src') : '/assets/me-chess-D_fOcoEw.jpg';
       im.alt = 'Mustafa Mahmoud';
       f.appendChild(im);
-      name.appendChild(f);
+      pin.appendChild(f);
     }
     var fig = pin.querySelector('.name-orange');
     if (!pin.querySelector('#lk2')) {
@@ -773,10 +772,8 @@
     /* phase 2: the circle appears top-left only after the name has landed top-right */
     var po = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
     var poe = po * po * (3 - 2 * po);
-    var boxW = fig.offsetWidth || 330;
-    var tgt = Math.min(1, 49 / boxW);
-    var ps = 0.55 + (tgt - 0.55) * poe;
-    fig.style.setProperty('transform', 'scale(' + ps.toFixed(4) + ')', 'important');
+    var ps = kt * (0.88 + 0.12 * poe);
+    fig.style.setProperty('transform', 'translate3d(' + geo.cx + 'px,' + geo.cy + 'px,0) scale(' + ps.toFixed(4) + ')', 'important');
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
     window.__introP = q;
