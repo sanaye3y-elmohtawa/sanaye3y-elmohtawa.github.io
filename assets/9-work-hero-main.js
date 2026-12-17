@@ -801,7 +801,7 @@
     kxpos = kxpos * (vw2 / 1600);
     if (vw2 <= 860) {
       kxpos = Math.max(18, Math.min(kxpos, vw2 - ksize - 18));
-      kypos = Math.max(14, Math.min(kypos, window.innerHeight - ksize - 14));
+      kypos = Math.max(81, Math.min(kypos, window.innerHeight - ksize - 14));
       fig.style.setProperty('z-index', '60', 'important');
     }
     fig.style.setProperty('width', ksize.toFixed(1) + 'px', 'important');
