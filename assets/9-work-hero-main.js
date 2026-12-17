@@ -692,7 +692,8 @@
   function gridCases() {
     var mobile = window.innerWidth < 860;
     var maxC = 5;
-    var bwMax = 0, bwMin = 1e6;
+    var bwMax = 0;
+    var ws = [];
     var boxes = [];
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card) {
       var box = card.querySelector('.case-samples');
@@ -726,21 +727,24 @@
       var pg = mobile ? 8 : 12;
       var bw = box.clientWidth || box.getBoundingClientRect().width || (mobile ? 350 : 1092);
       if (bw > bwMax) bwMax = bw;
-      if (bw > 200 && bw < bwMin) bwMin = bw;
+      if (bw > 200) ws.push(bw);
       box.style.setProperty('--pc', String(c));
       box.style.setProperty('--pg', pg + 'px');
       box.setAttribute('data-cols', String(c));
       boxes.push(box);
     });
     if (!boxes.length || !bwMax) return;
-    if (bwMin > bwMax || bwMin === 1e6) bwMin = bwMax;
-    bwMax = bwMin;
+    if (ws.length) { ws.sort(function (a, b) { return a - b; }); bwMax = ws[Math.floor(ws.length / 2)]; }
     var pgf = mobile ? 8 : 12;
     var tw = Math.floor((bwMax - (maxC - 1) * pgf) / maxC);
     boxes.forEach(function (box) {
       var c = parseInt(box.getAttribute('data-cols'), 10) || maxC;
-      box.style.setProperty('--tw', tw + 'px');
-      box.style.setProperty('max-width', (c * tw + (c - 1) * pgf) + 'px', 'important');
+      var bwB = box.clientWidth || bwMax;
+      var twB = Math.floor((bwB - (maxC - 1) * pgf) / maxC);
+      if (twB > tw) twB = tw;
+      if (twB < 44) twB = tw;
+      box.style.setProperty('--tw', twB + 'px');
+      box.style.setProperty('max-width', (c * twB + (c - 1) * pgf) + 'px', 'important');
       box.style.setProperty('margin-left', 'auto', 'important');
       box.style.setProperty('margin-right', 'auto', 'important');
     });
