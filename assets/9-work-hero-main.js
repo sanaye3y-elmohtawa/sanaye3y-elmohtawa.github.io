@@ -653,8 +653,9 @@
     geo = {
       vw: vw, vh: vh, s1: s1, pinW: pr.width, pinH: pr.height,
       fw: fig.offsetWidth, fh: fig.offsetHeight,
-      dx: tcx - lcx,
-      dy: tcy - lcy,
+      /* travel is measured from the pin centre, so shrinking the font never moves the target */
+      dx: tcx - pr.width / 2,
+      dy: tcy - pr.height / 2,
       fs: lh1 ? parseFloat(getComputedStyle(lh1).fontSize) || 0 : 0,
       fp: lp ? parseFloat(getComputedStyle(lp).fontSize) || 0 : 0,
       cornerW: vw < 860 ? 92 : 132,
@@ -683,6 +684,9 @@
     var lp = lock.querySelector('.open-name-en');
     if (lh1 && geo.fs) lh1.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
     if (lp && geo.fp) lp.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
+    /* hand over to the real corner badge as the name lands on it */
+    var fo = 1 - Math.max(0, Math.min(1, (e - 0.8) / 0.2));
+    lock.style.setProperty('opacity', fo.toFixed(3), 'important');
     var titles = name.querySelector('.open-titles');
     var market = name.querySelector('.open-market');
     if (titles) titles.style.setProperty('opacity', String(1 - e), 'important');
