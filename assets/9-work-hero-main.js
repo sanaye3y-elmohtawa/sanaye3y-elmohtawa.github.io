@@ -653,9 +653,9 @@
     geo = {
       vw: vw, vh: vh, s1: s1, pinW: pr.width, pinH: pr.height,
       fw: fig.offsetWidth, fh: fig.offsetHeight,
-      /* travel is measured from the pin centre, so shrinking the font never moves the target */
-      dx: tcx - pr.width / 2,
-      dy: tcy - pr.height / 2,
+      /* travel is measured from the lockup's own resting centre, so a mis-measured pin can't push it off screen */
+      dx: tcx - lcx,
+      dy: tcy - lcy,
       fs: lh1 ? parseFloat(getComputedStyle(lh1).fontSize) || 0 : 0,
       fp: lp ? parseFloat(getComputedStyle(lp).fontSize) || 0 : 0,
       cornerW: vw < 860 ? 92 : 132,
