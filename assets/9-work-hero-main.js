@@ -322,6 +322,10 @@
     '#work .hlw,#work .hlw-s{position:relative!important;display:inline-block!important;isolation:isolate!important;line-height:inherit!important;color:inherit!important}',
     '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:0!important}',
     '#work .work-intro{opacity:1!important;visibility:visible!important;filter:none!important}',
+    '@media (max-width:860px){',
+    '  #work .work-intro{position:static!important;top:auto!important;height:auto!important;min-height:0!important;margin-bottom:26px!important}',
+    '  #work .work-intro .wl-stack{margin-bottom:14px!important}',
+    '}',
     '#work .work-intro .wl-stack,#work .work-intro .wl-stage,#work .work-intro .wl-l,#work .work-intro .wl-coda{visibility:visible!important}',
     '#work .work-intro .wl-stage .wl-l{',
     '  position:static!important;left:auto!important;right:auto!important;top:auto!important;',
@@ -410,7 +414,7 @@
     '#contact .role-ar{',
     '  font-family:ArefRuqaaSite,"Aref Ruqaa",Georgia,serif!important;font-weight:700!important;',
     '  font-size:clamp(44px,7.4vw,110px)!important;line-height:1.02!important;',
-    '  color:#f7f4ef!important;margin:16px 0 12px!important;letter-spacing:0!important;',
+    '  color:#f7f4ef!important;margin:44px 0 18px!important;letter-spacing:0!important;',
     '  text-align:right!important;direction:rtl!important;',
     '}',
     '#contact .contact-photo img{object-position:50% 30%!important}'
@@ -577,7 +581,8 @@
 
   /* ---- 1. intro motion ---- */
   var geo = null;
-  function measureIntro() {
+  function measureIntro(force) {
+    if (!force && geo && geo.vw === window.innerWidth && geo.vh === window.innerHeight) return;
     var name = document.querySelector('#name');
     var pin = name && name.querySelector('.name-page-in');
     var lock = name && name.querySelector('.open-lockup');
@@ -593,17 +598,19 @@
     }
     var fig = pin.querySelector('.name-orange');
     var pr = pin.getBoundingClientRect();
-    var prev = lock.style.transform;
-    lock.style.transform = 'none';
+    var prev = lock.style.getPropertyValue('transform');
+    var prevPrio = lock.style.getPropertyPriority('transform');
+    lock.style.setProperty('transform', 'none', 'important');
     var lr = lock.getBoundingClientRect();
-    lock.style.transform = prev;
+    if (prev) lock.style.setProperty('transform', prev, prevPrio || 'important');
+    else lock.style.removeProperty('transform');
     var vw = window.innerWidth, vh = window.innerHeight;
     var s1 = vw < 860 ? 0.34 : 0.42;
     var lw = lr.width, lh = lr.height;
     var lcx = lr.left - pr.left + lw / 2;
     var lcy = lr.top - pr.top + lh / 2;
     geo = {
-      vh: vh, s1: s1, pinW: pr.width, pinH: pr.height,
+      vw: vw, vh: vh, s1: s1, pinW: pr.width, pinH: pr.height,
       fw: fig.offsetWidth, fh: fig.offsetHeight,
       dx: (pr.width - 30 - (lw * s1) / 2) - lcx,
       dy: (92 + (lh * s1) / 2) - lcy
@@ -653,7 +660,7 @@
   }
 
   window.addEventListener('scroll', kickIntro, { passive: true });
-  window.addEventListener('resize', function () { measureIntro(); kickIntro(); });
+  window.addEventListener('resize', function () { measureIntro(true); kickIntro(); });
   apply();
   document.addEventListener('DOMContentLoaded', apply);
   window.addEventListener('load', apply);
