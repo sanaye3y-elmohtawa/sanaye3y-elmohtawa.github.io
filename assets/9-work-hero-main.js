@@ -386,6 +386,11 @@
     '  max-width:none!important;width:100%!important;',
     '  gap:var(--pg,12px)!important;padding:2px 0 0!important;scroll-snap-type:none!important;',
     '}',
+    '#work .nb-strip{display:flex!important;gap:10px!important;margin:16px 0 20px!important;width:100%!important;align-items:stretch!important}',
+    '#work .nb{flex:1 1 0!important;min-width:0!important;padding:12px 2px 0!important;border-top:1.5px solid rgba(24,20,16,.22)!important;display:flex!important;flex-direction:column!important;gap:4px!important}',
+    '#work .nb-k{font-family:var(--serif,Georgia,serif)!important;font-size:clamp(22px,2.4vw,38px)!important;line-height:1.05!important;font-weight:400!important;letter-spacing:-.01em!important;color:inherit!important;display:block!important}',
+    '#work .nb-l{font-size:10px!important;line-height:1.3!important;letter-spacing:.14em!important;text-transform:uppercase!important;opacity:.6!important;display:block!important}',
+    '@media (max-width:640px){#work .nb-k{font-size:22px!important}#work .nb-l{font-size:9px!important;letter-spacing:.1em!important}}',
     '#work .case-samples figure{',
     '  flex:0 0 var(--tw,200px)!important;',
     '  width:var(--tw,200px)!important;max-width:var(--tw,200px)!important;margin:0!important;',
@@ -750,6 +755,35 @@
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
 
+
+  /* number blocks: the case's own figures as blocks, never as sentences */
+  var NB = {
+    2: [['EGP 70K', 'Starting monthly sales'], ['+400%', 'First-month growth'], ['EGP 1M+', 'Monthly sales, month 3']]
+  };
+  function numBlocks() {
+    [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card, i) {
+      var data = NB[i];
+      if (!data) return;
+      var inner = card.querySelector('.case-inner') || card;
+      if (inner.querySelector('.nb-strip')) return;
+      var strip = document.createElement('div');
+      strip.className = 'nb-strip';
+      data.forEach(function (d) {
+        var b = document.createElement('div');
+        b.className = 'nb';
+        var k = document.createElement('span'); k.className = 'nb-k'; k.textContent = d[0];
+        var l = document.createElement('span'); l.className = 'nb-l'; l.textContent = d[1];
+        b.appendChild(k); b.appendChild(l);
+        strip.appendChild(b);
+      });
+      var th = inner.querySelector('.case-thesis');
+      var box = inner.querySelector('.case-samples');
+      if (th && th.parentNode) th.parentNode.insertBefore(strip, th.nextSibling);
+      else if (box && box.parentNode) box.parentNode.insertBefore(strip, box);
+      else inner.insertBefore(strip, inner.firstChild);
+    });
+  }
+
   function gridCases() {
     var mobile = window.innerWidth < 860;
     var maxC = 5;
@@ -821,6 +855,7 @@
     capsCta();
     footerWord();
     gridCases();
+    numBlocks();
     measureIntro();
     kickIntro();
   }
