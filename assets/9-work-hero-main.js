@@ -373,25 +373,27 @@
     '  #work .work-intro .wl-arrow svg path{stroke-dashoffset:0!important}',
     '}',
 
-    /* ---- 4. post thumbnails: about half size, wrapped, nothing cut off ---- */
+    /* ---- 4. one post grid for every card: even rows, one tile size ---- */
     '#work .case-samples{',
-    '  flex-wrap:wrap!important;overflow:visible!important;',
+    '  display:flex!important;flex-wrap:wrap!important;overflow:visible!important;',
     '  justify-content:center!important;align-items:flex-start!important;',
-    '  max-width:min(100%,1080px)!important;gap:10px!important;',
-    '  padding:2px 0 0!important;scroll-snap-type:none!important;',
+    '  max-width:none!important;width:100%!important;',
+    '  gap:var(--pg,12px)!important;padding:2px 0 0!important;scroll-snap-type:none!important;',
     '}',
-    '#work .case-samples figure{flex:0 0 auto!important;max-width:23%!important;margin:0!important}',
+    '#work .case-samples figure{',
+    '  flex:0 0 calc((100% - (var(--pc,5) - 1) * var(--pg,12px)) / var(--pc,5))!important;',
+    '  max-width:none!important;width:auto!important;margin:0!important;',
+    '}',
     '#work .case-samples img{',
-    '  max-height:clamp(96px,11.5vw,148px)!important;',
-    '  width:auto!important;max-width:100%!important;height:auto!important;',
-    '  object-fit:contain!important;',
+    '  width:100%!important;height:auto!important;max-height:none!important;max-width:100%!important;',
+    '  aspect-ratio:3/4!important;object-fit:contain!important;display:block!important;',
+    '  background:#ece3d7!important;border-radius:6px!important;',
     '}',
-    '#work .case-samples figcaption{font-size:9px!important;line-height:1.3!important;margin-top:4px!important}',
-    '#work .ias-grids{max-width:min(100%,430px)!important;gap:6px!important;margin-top:clamp(10px,1.6vw,18px)!important}',
-    '@media (max-width:900px){',
-    '  #work .case-samples figure{max-width:31%!important}',
-    '  #work .case-samples img{max-height:104px!important}',
-    '  #work .ias-grids{max-width:min(100%,290px)!important}',
+    '#work .case-samples figcaption{font-size:9px!important;line-height:1.3!important;margin-top:5px!important;text-align:center!important}',
+    '#work .ias-grids{display:none!important}',
+    '@media (max-width:860px){',
+    '  #work .case-samples{gap:var(--pg,8px)!important}',
+    '  #work .case-samples img{border-radius:4px!important}',
     '}',
 
     /* ---- 5. nothing faded, nothing hidden: case content is static ---- */
@@ -432,8 +434,8 @@
     '#contact .role-ar{',
     '  font-family:ArefRuqaaSite,"Aref Ruqaa",Georgia,serif!important;font-weight:700!important;',
     '  font-size:clamp(44px,7.4vw,110px)!important;line-height:1.02!important;',
-    '  color:#f7f4ef!important;margin:44px 0 18px!important;letter-spacing:0!important;',
-    '  text-align:right!important;direction:rtl!important;',
+    '  color:#f7f4ef!important;margin:clamp(90px,14vh,170px) auto 26px!important;letter-spacing:0!important;',
+    '  text-align:center!important;direction:rtl!important;display:block!important;',
     '}',
     '#contact .contact-photo img{object-position:50% 30%!important}'
   ].join('\n');
@@ -685,6 +687,29 @@
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
 
+  function gridCases() {
+    var mobile = window.innerWidth < 860;
+    var maxC = mobile ? 3 : 5;
+    [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card) {
+      var box = card.querySelector('.case-samples');
+      if (!box) return;
+      if (box.querySelectorAll('figure').length < 2) {
+        var grids = card.querySelectorAll('.ias-grids');
+        if (grids.length) {
+          [].slice.call(grids).forEach(function (g) {
+            [].slice.call(g.querySelectorAll('figure')).forEach(function (f) { box.appendChild(f); });
+          });
+        }
+      }
+      var n = box.querySelectorAll('figure').length;
+      if (!n) return;
+      var c = maxC;
+      for (var k = maxC; k >= 2; k--) { if (n % k === 0) { c = k; break; } }
+      box.style.setProperty('--pc', String(c));
+      box.style.setProperty('--pg', mobile ? '8px' : '12px');
+    });
+  }
+
   function apply() {
     css();
     swapPhotos();
@@ -693,12 +718,13 @@
     paintWords();
     capsCta();
     footerWord();
+    gridCases();
     measureIntro();
     kickIntro();
   }
 
   window.addEventListener('scroll', kickIntro, { passive: true });
-  window.addEventListener('resize', function () { measureIntro(true); kickIntro(); });
+  window.addEventListener('resize', function () { gridCases(); measureIntro(true); kickIntro(); });
   apply();
   document.addEventListener('DOMContentLoaded', apply);
   window.addEventListener('load', apply);
