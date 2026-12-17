@@ -799,7 +799,11 @@
     var kypos = a[3] + (b[3] - a[3]) * t;
     var vw2 = window.innerWidth;
     kxpos = kxpos * (vw2 / 1600);
-    if (vw2 <= 860) kxpos = Math.max(18, Math.min(kxpos, vw2 - ksize - 18));
+    if (vw2 <= 860) {
+      kxpos = Math.max(18, Math.min(kxpos, vw2 - ksize - 18));
+      kypos = Math.max(14, Math.min(kypos, window.innerHeight - ksize - 14));
+      fig.style.setProperty('z-index', '60', 'important');
+    }
     fig.style.setProperty('width', ksize.toFixed(1) + 'px', 'important');
     fig.style.setProperty('height', ksize.toFixed(1) + 'px', 'important');
     fig.style.setProperty('left', kxpos.toFixed(1) + 'px', 'important');
