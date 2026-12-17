@@ -779,6 +779,13 @@
     var bgF = e;
     if (isMob) { var pm = Math.max(0, Math.min(1, (sy - 300) / 260)); bgF = pm * pm * (3 - 2 * pm); }
     name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - bgF).toFixed(3) + ')', 'important');
+    /* on phones the intro panel is shorter than the viewport, so a soft halo in the same colour
+       keeps the whole frame cream while the intro is still opaque (no cut-off strip of the hero) */
+    if (isMob && (1 - bgF) > 0.02) {
+      name.style.setProperty('box-shadow', '0 0 0 100vmax rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - bgF).toFixed(3) + ')', 'important');
+    } else {
+      name.style.setProperty('box-shadow', 'none', 'important');
+    }
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.9);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
@@ -789,20 +796,28 @@
        at 148px and settles at (96px, 634px of the document) at 49px, shrinking */
     var KF = [[0,216,685,250],[240,240,685,250],[280,231,657,239],[320,206,579,207],
               [380,150,407,134],[420,108,277,31],[450,82,197,-9],[500,53,108,5],[620,49,95,14]];
+    /* same curve measured on the reference site at a 390px-wide phone viewport */
+    var KFM = [[0,171,110,286],[200,183,110,286],[240,190,110,286],[280,187,107,279],
+               [320,171,98,250],[380,134,75,178],[420,106,58,89],[450,86,46,20],
+               [500,59,30,-7],[560,49,23,14],[900,49,23,14]];
+    var vw2 = window.innerWidth;
+    var ktab = (vw2 <= 860) ? KFM : KF;
     var kx = 0;
-    for (var ki = 0; ki < KF.length - 1; ki++) if (sy >= KF[ki][0]) kx = ki;
-    var a = KF[kx], b = KF[Math.min(kx + 1, KF.length - 1)];
+    for (var ki = 0; ki < ktab.length - 1; ki++) if (sy >= ktab[ki][0]) kx = ki;
+    var a = ktab[kx], b = ktab[Math.min(kx + 1, ktab.length - 1)];
     var span = Math.max(1, b[0] - a[0]);
     var t = Math.max(0, Math.min(1, (sy - a[0]) / span));
     var ksize = a[1] + (b[1] - a[1]) * t;
     var kxpos = a[2] + (b[2] - a[2]) * t;
     var kypos = a[3] + (b[3] - a[3]) * t;
-    var vw2 = window.innerWidth;
-    kxpos = kxpos * (vw2 / 1600);
     if (vw2 <= 860) {
-      kxpos = Math.max(18, Math.min(kxpos, vw2 - ksize - 18));
-      kypos = Math.max(81, Math.min(kypos, window.innerHeight - ksize - 14));
+      var kf2 = vw2 / 390;
+      ksize *= kf2; kxpos *= kf2;
+      kxpos = Math.max(10, Math.min(kxpos, vw2 - ksize - 10));
+      kypos = Math.max(4, Math.min(kypos, window.innerHeight - ksize - 8));
       fig.style.setProperty('z-index', '60', 'important');
+    } else {
+      kxpos = kxpos * (vw2 / 1600);
     }
     fig.style.setProperty('width', ksize.toFixed(1) + 'px', 'important');
     fig.style.setProperty('height', ksize.toFixed(1) + 'px', 'important');
