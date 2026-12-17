@@ -319,13 +319,13 @@
     '#top .kw{opacity:1!important;color:inherit!important}',
 
     /* ---- 3. the statement block ---- */
-    '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:4.9em!important}',
+    '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:0!important}',
     '#work .work-intro .wl-stage .wl-l{',
-    '  position:absolute!important;left:0!important;right:0!important;top:0!important;',
+    '  position:static!important;left:auto!important;right:auto!important;top:auto!important;',
     '  margin:0!important;padding:0!important;',
     '  display:block!important;white-space:normal!important;overflow-wrap:break-word!important;',
-    '  padding-left:.72em!important;text-indent:-.72em!important;font-size:.9em!important;',
-    '  opacity:0;transform:translate3d(0,14px,0);',
+    '  padding-left:.72em!important;text-indent:-.72em!important;font-size:.9em!important;margin-bottom:.24em!important;',
+    '  opacity:1;transform:none;',
     '  transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);',
     '}',
     '#work .work-intro .wl-stage .wl-l.is-on{opacity:1!important;transform:none!important}',
@@ -468,36 +468,33 @@
     stack.appendChild(coda);
     var els = [].slice.call(stage.children);
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function show(k) {
-      els.forEach(function (el, i) {
-        if (reduced) {
-          el.style.setProperty('display', 'block', 'important');
-          el.style.setProperty('opacity', '1', 'important');
-          el.style.setProperty('transform', 'none', 'important');
-          return;
-        }
-        if (i === k) {
-          el.style.setProperty('display', 'block', 'important');
-          el.style.setProperty('opacity', '1', 'important');
-          el.style.setProperty('transform', 'none', 'important');
-          if (el.animate) {
-            el.animate([
-              { opacity: 0, transform: 'translate3d(0,16px,0)' },
-              { opacity: 1, transform: 'translate3d(0,0,0)' }
-            ], { duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)' });
-          }
-        } else {
-          el.style.setProperty('display', 'none', 'important');
-        }
-      });
+    els.forEach(function (el, i) {
+      el.style.setProperty('display', 'block', 'important');
+      el.style.setProperty('opacity', '1', 'important');
+      el.style.setProperty('transform', 'none', 'important');
+      if (reduced || !el.animate) return;
+      el.style.setProperty('opacity', '0', 'important');
+      el.style.setProperty('transform', 'translate3d(0,16px,0)', 'important');
+      el._v3 = i;
+    });
+    function reveal(el) {
+      if (!el._v3 && el._v3 !== 0) return;
+      el._v3 = null;
+      if (el.animate) {
+        el.animate([
+          { opacity: 0, transform: 'translate3d(0,16px,0)' },
+          { opacity: 1, transform: 'translate3d(0,0,0)' }
+        ], { duration: 620, delay: (el._v3d || 0), easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+      }
+      el.style.setProperty('opacity', '1', 'important');
+      el.style.setProperty('transform', 'none', 'important');
     }
-    show(0);
-    if (reduced) return;
-    var idx = 0;
-    setInterval(function () {
-      idx = (idx + 1) % els.length;
-      show(idx);
-    }, 3600);
+    els.forEach(function (el, i) { el._v3d = i * 110; });
+    var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { reveal(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.15 }) : null;
+    if (io) { els.forEach(function (el) { if (el._v3 !== null) io.observe(el); }); }
+    else { els.forEach(reveal); }
   }
 
   /* ---- 6. orange portrait beside the blocks ---- */
