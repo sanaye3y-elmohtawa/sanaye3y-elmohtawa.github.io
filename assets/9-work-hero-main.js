@@ -323,6 +323,8 @@
     '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:0!important}',
     '#work .work-intro{opacity:1!important;visibility:visible!important;filter:none!important}',
     '@media (max-width:860px){',
+    '  #work .case-samples figure{max-width:31%!important}',
+    '  #work .case-samples{gap:8px!important}',
     '  #work .work-intro{position:static!important;top:auto!important;height:auto!important;min-height:0!important;margin-bottom:26px!important}',
     '  #work .work-intro .wl-stack{margin-bottom:14px!important}',
     '}',
