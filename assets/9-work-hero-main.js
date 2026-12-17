@@ -668,16 +668,16 @@
     if (market) market.style.setProperty('opacity', String(1 - e), 'important');
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.9);
-    var q = Math.max(0, Math.min(1, (sy - 0.30 * vh) / (0.42 * vh)));
+    var q = Math.max(0, Math.min(1, (sy - 0.05 * vh) / (0.62 * vh)));
     var qe = q * q * (3 - 2 * q);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
     var k = 1 - (1 - kt) * qe;
-    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH + 60;
+    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.56;
     var x1 = geo.cx, y1 = geo.cy;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
     fig.style.setProperty('transform', 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')', 'important');
-    fig.style.setProperty('opacity', String(Math.min(1, Math.max(0, (q - 0.02) / 0.16))), 'important');
+    fig.style.setProperty('opacity', String(Math.min(1, Math.max(0, (q - 0.0) / 0.10))), 'important');
     window.__introP = q;
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
