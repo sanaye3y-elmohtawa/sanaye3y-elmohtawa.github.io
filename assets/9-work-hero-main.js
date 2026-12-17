@@ -505,14 +505,10 @@
     stack.appendChild(coda);
     var els = [].slice.call(stage.children);
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    els.forEach(function (el, i) {
+    els.forEach(function (el) {
       el.style.setProperty('display', 'block', 'important');
       el.style.setProperty('opacity', '1', 'important');
       el.style.setProperty('transform', 'none', 'important');
-      if (reduced || !el.animate) return;
-      el.style.setProperty('opacity', '0', 'important');
-      el.style.setProperty('transform', 'translate3d(0,16px,0)', 'important');
-      el._v3 = i;
     });
     function reveal(el) {
       if (!el._v3 && el._v3 !== 0) return;
