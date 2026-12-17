@@ -471,12 +471,24 @@
     function show(k) {
       els.forEach(function (el, i) {
         if (reduced) {
+          el.style.setProperty('display', 'block', 'important');
           el.style.setProperty('opacity', '1', 'important');
           el.style.setProperty('transform', 'none', 'important');
           return;
         }
-        el.style.setProperty('opacity', i === k ? '1' : '0', 'important');
-        el.style.setProperty('transform', i === k ? 'none' : 'translate3d(0,14px,0)', 'important');
+        if (i === k) {
+          el.style.setProperty('display', 'block', 'important');
+          el.style.setProperty('opacity', '1', 'important');
+          el.style.setProperty('transform', 'none', 'important');
+          if (el.animate) {
+            el.animate([
+              { opacity: 0, transform: 'translate3d(0,16px,0)' },
+              { opacity: 1, transform: 'translate3d(0,0,0)' }
+            ], { duration: 560, easing: 'cubic-bezier(.2,.7,.2,1)' });
+          }
+        } else {
+          el.style.setProperty('display', 'none', 'important');
+        }
       });
     }
     show(0);
@@ -485,7 +497,7 @@
     setInterval(function () {
       idx = (idx + 1) % els.length;
       show(idx);
-    }, 3400);
+    }, 3600);
   }
 
   /* ---- 6. orange portrait beside the blocks ---- */
