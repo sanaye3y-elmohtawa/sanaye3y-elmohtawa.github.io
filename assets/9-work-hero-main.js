@@ -763,7 +763,13 @@
       if (op && geo.fp) op.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
       /* hand over to the real corner badge as the name lands on it */
       var fo = 1 - Math.max(0, Math.min(1, (e - 0.78) / 0.22));
-      own.style.setProperty('opacity', fo.toFixed(3), 'important');
+      own.style.setProperty('opacity', '1', 'important');
+      if (oh) oh.style.setProperty('opacity', fo.toFixed(3), 'important');
+      var capFade = 1 - Math.max(0, Math.min(1, (sy - 130) / 60));
+      [].slice.call(own.querySelectorAll('.lk-cap')).forEach(function (c) {
+        c.style.setProperty('transform', 'none', 'important');
+        c.style.setProperty('opacity', (0.72 * capFade).toFixed(3), 'important');
+      });
     }
     var bgc = (geo && geo.bg) || [244, 241, 234];
     name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - e).toFixed(3) + ')', 'important');
@@ -775,15 +781,25 @@
     var poe = po * po * (3 - 2 * po);
     /* measured from the reference site: the circle flies in from (25% vw, 129px)
        at 148px and settles at (96px, 634px of the document) at 49px, shrinking */
+    var KF = [[0,216,685,250],[240,240,685,250],[280,231,657,239],[320,206,579,207],
+              [380,150,407,134],[420,108,277,31],[450,82,197,-9],[500,53,108,5],[620,49,95,14]];
+    var kx = 0;
+    for (var ki = 0; ki < KF.length - 1; ki++) if (sy >= KF[ki][0]) kx = ki;
+    var a = KF[kx], b = KF[Math.min(kx + 1, KF.length - 1)];
+    var span = Math.max(1, b[0] - a[0]);
+    var t = Math.max(0, Math.min(1, (sy - a[0]) / span));
+    var ksize = a[1] + (b[1] - a[1]) * t;
+    var kxpos = a[2] + (b[2] - a[2]) * t;
+    var kypos = a[3] + (b[3] - a[3]) * t;
     var vw2 = window.innerWidth;
-    var sx0 = 0.25 * vw2, sy0 = 129;
-    var ex0 = (vw2 <= 860) ? 18 : 96, ey0 = 634 - sy;
-    var size = 148 + (49 - 148) * poe;
-    fig.style.setProperty('width', size.toFixed(1) + 'px', 'important');
-    fig.style.setProperty('height', size.toFixed(1) + 'px', 'important');
-    fig.style.setProperty('left', (sx0 + (ex0 - sx0) * poe).toFixed(1) + 'px', 'important');
-    fig.style.setProperty('top', (sy0 + (ey0 - sy0) * poe).toFixed(1) + 'px', 'important');
+    kxpos = kxpos * (vw2 / 1600);
+    if (vw2 <= 860) kxpos = Math.max(18, Math.min(kxpos, vw2 - ksize - 18));
+    fig.style.setProperty('width', ksize.toFixed(1) + 'px', 'important');
+    fig.style.setProperty('height', ksize.toFixed(1) + 'px', 'important');
+    fig.style.setProperty('left', kxpos.toFixed(1) + 'px', 'important');
+    fig.style.setProperty('top', kypos.toFixed(1) + 'px', 'important');
     fig.style.setProperty('transform', 'none', 'important');
+    poe = (sy < 60) ? Math.max(0, sy / 60) : 1;
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
     window.__introP = q;
