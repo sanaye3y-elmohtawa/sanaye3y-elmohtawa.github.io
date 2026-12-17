@@ -315,7 +315,7 @@
     '#name #lk2 p{margin:26px 0 0!important;text-align:center!important;letter-spacing:.34em!important;text-transform:uppercase!important}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
     '#name .name-orange{',
-    '  position:fixed!important;left:96px!important;top:634px!important;',
+    '  position:fixed!important;left:96px!important;top:634px!important;width:148px!important;height:148px!important;',
     '  width:min(36vw,330px)!important;height:min(36vw,330px)!important;aspect-ratio:1/1!important;',
     '  margin:0!important;border-radius:20px!important;overflow:hidden!important;',
     '  box-shadow:0 30px 70px rgba(20,17,15,.22)!important;',
@@ -773,14 +773,17 @@
     /* phase 2: the circle appears top-left only after the name has landed top-right */
     var po = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
     var poe = po * po * (3 - 2 * po);
-    var boxW = fig.offsetWidth || 330;
-    var tgt = Math.min(1, 49 / boxW);
-    var ps = 0.55 + (tgt - 0.55) * poe;
-    var pinTop = pinEl ? pinEl.getBoundingClientRect().top : 73;
-    var wantLeft = (window.innerWidth <= 860) ? 18 : 96;
-    fig.style.setProperty('top', (634 - sy).toFixed(1) + 'px', 'important');
-    fig.style.setProperty('left', wantLeft + 'px', 'important');
-    fig.style.setProperty('transform', 'scale(' + ps.toFixed(4) + ')', 'important');
+    /* measured from the reference site: the circle flies in from (25% vw, 129px)
+       at 148px and settles at (96px, 634px of the document) at 49px, shrinking */
+    var vw2 = window.innerWidth;
+    var sx0 = 0.25 * vw2, sy0 = 129;
+    var ex0 = (vw2 <= 860) ? 18 : 96, ey0 = 634 - sy;
+    var size = 148 + (49 - 148) * poe;
+    fig.style.setProperty('width', size.toFixed(1) + 'px', 'important');
+    fig.style.setProperty('height', size.toFixed(1) + 'px', 'important');
+    fig.style.setProperty('left', (sx0 + (ex0 - sx0) * poe).toFixed(1) + 'px', 'important');
+    fig.style.setProperty('top', (sy0 + (ey0 - sy0) * poe).toFixed(1) + 'px', 'important');
+    fig.style.setProperty('transform', 'none', 'important');
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
     window.__introP = q;
