@@ -305,7 +305,7 @@
     '.topbar .brand{opacity:0;transition:opacity .3s ease}',
     '.topbar .brand.on{opacity:1}',
     '#name .name-page-in{position:sticky!important;top:0!important;height:100svh!important;overflow:hidden!important}',
-    '#name .open-lockup{will-change:transform;transform-origin:50% 50%}',
+    '#name .open-lockup{will-change:auto!important;transform-origin:50% 50%!important;backface-visibility:visible!important;filter:none!important;contain:none!important}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
     '#name .name-orange{',
     '  position:absolute!important;left:0!important;top:0!important;',
