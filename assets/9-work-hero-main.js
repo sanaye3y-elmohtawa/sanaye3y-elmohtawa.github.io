@@ -677,7 +677,7 @@
       }
       var capSrc = [['.open-titles', 'lk-cap-a'], ['.open-market', 'lk-cap-b']];
       capSrc.forEach(function (pair) {
-        var src = lock.querySelector(pair[0]);
+        var src = lock.querySelector(pair[0]) || name.querySelector(pair[0]) || document.querySelector(pair[0]);
         if (!src) return;
         var sc = getComputedStyle(src);
         var dv = document.createElement('div');
