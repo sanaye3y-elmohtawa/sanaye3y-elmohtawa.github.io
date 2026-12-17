@@ -410,7 +410,7 @@
     '#contact .role-ar{',
     '  font-family:ArefRuqaaSite,"Aref Ruqaa",Georgia,serif!important;font-weight:700!important;',
     '  font-size:clamp(44px,7.4vw,110px)!important;line-height:1.02!important;',
-    '  color:#f7f4ef!important;margin:0 0 8px!important;letter-spacing:0!important;',
+    '  color:#f7f4ef!important;margin:16px 0 12px!important;letter-spacing:0!important;',
     '  text-align:right!important;direction:rtl!important;',
     '}',
     '#contact .contact-photo img{object-position:50% 30%!important}'
