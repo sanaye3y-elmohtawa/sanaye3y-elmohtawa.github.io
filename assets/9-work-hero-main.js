@@ -381,8 +381,8 @@
     '  gap:var(--pg,12px)!important;padding:2px 0 0!important;scroll-snap-type:none!important;',
     '}',
     '#work .case-samples figure{',
-    '  flex:0 0 min(calc((100% - (var(--pc,5) - 1) * var(--pg,12px)) / var(--pc,5)), 210px)!important;',
-    '  max-width:none!important;width:auto!important;margin:0!important;',
+    '  flex:0 0 var(--tw,200px)!important;',
+    '  width:var(--tw,200px)!important;max-width:var(--tw,200px)!important;margin:0!important;',
     '}',
     '#work .case-samples img{',
     '  width:100%!important;height:auto!important;max-height:none!important;max-width:100%!important;',
@@ -717,10 +717,17 @@
       }
       var n = box.querySelectorAll('figure').length;
       if (!n) return;
-      var c = maxC;
-      for (var k = maxC; k >= 2; k--) { if (n % k === 0) { c = k; break; } }
+      var MAP = { 2: 2, 3: 3, 4: 2, 5: 5, 6: 3, 7: 7, 8: 4, 9: 3, 10: 5, 12: 4, 15: 5, 16: 4, 20: 5 };
+      var c = MAP[n] || 0;
+      if (!c) { for (var k = maxC; k >= 2; k--) { if (n % k === 0) { c = k; break; } } }
+      if (!c) c = maxC;
+      var pg = mobile ? 8 : 12;
+      var bw = box.clientWidth || box.getBoundingClientRect().width || (mobile ? 350 : 1092);
+      var tw = Math.floor((bw - (maxC - 1) * pg) / maxC);
+      if (tw < 44) tw = Math.floor((bw - (c - 1) * pg) / c);
       box.style.setProperty('--pc', String(c));
-      box.style.setProperty('--pg', mobile ? '8px' : '12px');
+      box.style.setProperty('--pg', pg + 'px');
+      box.style.setProperty('--tw', tw + 'px');
     });
   }
 
