@@ -630,6 +630,10 @@
       pin.appendChild(f);
     }
     var fig = pin.querySelector('.name-orange');
+    var lh1 = lock.querySelector('h1');
+    var lp = lock.querySelector('.open-name-en');
+    if (lh1) lh1.style.removeProperty('font-size');
+    if (lp) lp.style.removeProperty('font-size');
     var pr = pin.getBoundingClientRect();
     var prev = lock.style.getPropertyValue('transform');
     var prevPrio = lock.style.getPropertyPriority('transform');
@@ -651,6 +655,8 @@
       fw: fig.offsetWidth, fh: fig.offsetHeight,
       dx: tcx - lcx,
       dy: tcy - lcy,
+      fs: lh1 ? parseFloat(getComputedStyle(lh1).fontSize) || 0 : 0,
+      fp: lp ? parseFloat(getComputedStyle(lp).fontSize) || 0 : 0,
       cornerW: vw < 860 ? 92 : 132,
       cx: vw < 860 ? 18 : 30,
       cy: vw < 860 ? 84 : 96
@@ -671,7 +677,12 @@
     var vh = geo.vh;
     var p = Math.max(0, Math.min(1, sy / (0.55 * vh)));
     var e = p * p * (3 - 2 * p);
-    lock.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0) scale(' + (1 - (1 - geo.s1) * e).toFixed(4) + ')', 'important');
+    var kk = 1 - (1 - geo.s1) * e;
+    lock.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0)', 'important');
+    var lh1 = lock.querySelector('h1');
+    var lp = lock.querySelector('.open-name-en');
+    if (lh1 && geo.fs) lh1.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
+    if (lp && geo.fp) lp.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
     var titles = name.querySelector('.open-titles');
     var market = name.querySelector('.open-market');
     if (titles) titles.style.setProperty('opacity', String(1 - e), 'important');
@@ -721,7 +732,7 @@
       }
       var n = box.querySelectorAll('figure').length;
       if (!n) return;
-      var MAP = { 2: 2, 3: 3, 4: 2, 5: 5, 6: 3, 7: 7, 8: 4, 9: 3, 10: 5, 12: 4, 15: 5, 16: 4, 20: 5 };
+      var MAP = { 2: 2, 3: 3, 4: mobile ? 2 : 4, 5: 5, 6: 3, 7: 7, 8: 4, 9: 3, 10: 5, 12: 4, 15: 5, 16: 4, 20: 5 };
       var c = MAP[n] || 0;
       if (!c) { for (var k = maxC; k >= 2; k--) { if (n % k === 0) { c = k; break; } } }
       if (!c) c = maxC;
@@ -742,13 +753,13 @@
     boxes.forEach(function (box) {
       var c = parseInt(box.getAttribute('data-cols'), 10) || maxC;
       var bwB = box.clientWidth || bwMax;
-      var twB = Math.floor((bwB - (maxC - 1) * pgf) / maxC);
-      if (twB > tw) twB = tw;
-      if (twB < 44) twB = tw;
+      /* fill the card: tile = the width left over by the chosen column count */
+      var twB = Math.floor((bwB - (c - 1) * pgf) / c);
+      if (twB < 44) twB = 44;
       box.style.setProperty('--tw', twB + 'px');
-      box.style.setProperty('max-width', (c * twB + (c - 1) * pgf) + 'px', 'important');
-      box.style.setProperty('margin-left', 'auto', 'important');
-      box.style.setProperty('margin-right', 'auto', 'important');
+      box.style.setProperty('max-width', 'none', 'important');
+      box.style.setProperty('margin-left', '0', 'important');
+      box.style.setProperty('margin-right', '0', 'important');
     });
   }
 
