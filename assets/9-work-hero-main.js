@@ -682,7 +682,7 @@
     var qe = q * q * (3 - 2 * q);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
     var k = 1 - (1 - kt) * qe;
-    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.30;
+    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.05;
     var x1 = geo.cx, y1 = geo.cy;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
