@@ -321,6 +321,8 @@
     /* ---- 3. the statement block ---- */
     '#work .hlw,#work .hlw-s{position:relative!important;display:inline-block!important;isolation:isolate!important;line-height:inherit!important;color:inherit!important}',
     '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:0!important}',
+    '#work .work-intro{opacity:1!important;visibility:visible!important;filter:none!important}',
+    '#work .work-intro .wl-stack,#work .work-intro .wl-stage,#work .work-intro .wl-l,#work .work-intro .wl-coda{visibility:visible!important}',
     '#work .work-intro .wl-stage .wl-l{',
     '  position:static!important;left:auto!important;right:auto!important;top:auto!important;',
     '  margin:0!important;padding:0!important;',
