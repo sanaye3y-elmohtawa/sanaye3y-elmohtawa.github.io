@@ -777,7 +777,7 @@
     var bgc = (geo && geo.bg) || [244, 241, 234];
     var isMob = window.innerWidth <= 860;
     var bgF = e;
-    if (isMob) { var pm = Math.max(0, Math.min(1, (sy - 300) / 260)); bgF = pm * pm * (3 - 2 * pm); }
+    if (isMob) { var pm = Math.max(0, Math.min(1, (sy - 380) / 200)); bgF = pm * pm * (3 - 2 * pm); }
     name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - bgF).toFixed(3) + ')', 'important');
     /* on phones the intro panel is shorter than the viewport, so a soft halo in the same colour
        keeps the whole frame cream while the intro is still opaque (no cut-off strip of the hero) */
