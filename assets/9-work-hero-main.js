@@ -692,7 +692,7 @@
   function gridCases() {
     var mobile = window.innerWidth < 860;
     var maxC = 5;
-    var bwMax = 0;
+    var bwMax = 0, bwMin = 1e6;
     var boxes = [];
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card) {
       var box = card.querySelector('.case-samples');
@@ -726,12 +726,15 @@
       var pg = mobile ? 8 : 12;
       var bw = box.clientWidth || box.getBoundingClientRect().width || (mobile ? 350 : 1092);
       if (bw > bwMax) bwMax = bw;
+      if (bw > 200 && bw < bwMin) bwMin = bw;
       box.style.setProperty('--pc', String(c));
       box.style.setProperty('--pg', pg + 'px');
       box.setAttribute('data-cols', String(c));
       boxes.push(box);
     });
     if (!boxes.length || !bwMax) return;
+    if (bwMin > bwMax || bwMin === 1e6) bwMin = bwMax;
+    bwMax = bwMin;
     var pgf = mobile ? 8 : 12;
     var tw = Math.floor((bwMax - (maxC - 1) * pgf) / maxC);
     boxes.forEach(function (box) {
