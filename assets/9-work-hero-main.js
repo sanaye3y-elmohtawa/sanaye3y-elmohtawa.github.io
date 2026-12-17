@@ -300,6 +300,7 @@
   var CSS = [
     /* ---- 1. intro ---- */
     '#name{min-height:200svh!important;position:relative!important}',
+    '#name .name-page{min-height:200svh!important;display:block!important;padding:0!important}',
     '.topbar{justify-content:flex-end!important}',
     '.topbar .brand{opacity:0;transition:opacity .3s ease}',
     '.topbar .brand.on{opacity:1}',
@@ -657,6 +658,8 @@
     var lock = name.querySelector('.open-lockup');
     var fig = name.querySelector('.name-orange');
     if (!lock || !fig) return;
+    var pinEl = name.querySelector('.name-page-in');
+    if (pinEl && (geo.pinW !== pinEl.offsetWidth || geo.pinH !== pinEl.offsetHeight)) measureIntro(true);
     var sy = window.pageYOffset;
     var vh = geo.vh;
     var p = Math.max(0, Math.min(1, sy / (0.40 * vh)));
