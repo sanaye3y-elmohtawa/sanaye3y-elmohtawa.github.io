@@ -299,7 +299,7 @@
 
   var CSS = [
     /* ---- 1. intro ---- */
-    '#name{min-height:158svh!important;position:relative!important}',
+    '#name{min-height:200svh!important;position:relative!important}',
     '#name .name-page-in{position:sticky!important;top:0!important;height:100svh!important;overflow:hidden!important}',
     '#name .open-lockup{will-change:transform;transform-origin:50% 50%}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
@@ -562,23 +562,23 @@
     if (!lock || !fig) return;
     var sy = window.pageYOffset;
     var vh = geo.vh;
-    var p = Math.max(0, Math.min(1, sy / (0.55 * vh)));
+    var p = Math.max(0, Math.min(1, sy / (0.40 * vh)));
     var e = p * p * (3 - 2 * p);
     lock.style.transform = 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0) scale(' + (1 - (1 - geo.s1) * e).toFixed(4) + ')';
     var titles = name.querySelector('.open-titles');
     var market = name.querySelector('.open-market');
     if (titles) titles.style.opacity = String(1 - e);
     if (market) market.style.opacity = String(1 - e);
-    var q = Math.max(0, Math.min(1, (sy - 0.34 * vh) / (0.5 * vh)));
+    var q = Math.max(0, Math.min(1, (sy - 0.38 * vh) / (0.40 * vh)));
     var qe = q * q * (3 - 2 * q);
     var k = 1 - 0.6 * qe;
-    var x0 = -geo.fw / 2, y0 = -geo.fh / 2 + 0.52 * vh;
+    var x0 = -geo.fw / 2, y0 = -geo.fh / 2 + 0.95 * vh;
     var x1 = -geo.vw / 2 + 30 + geo.fw * 0.4 / 2;
     var y1 = -geo.vh / 2 + 92 + geo.fh * 0.4 / 2;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
     fig.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
-    fig.style.opacity = String(Math.min(1, q / 0.22) * (1 - Math.max(0, (q - 0.94) / 0.06)));
+    fig.style.opacity = String(Math.min(1, q / 0.18) * (1 - Math.max(0, (q - 0.95) / 0.05)));
     window.__introP = q;
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
