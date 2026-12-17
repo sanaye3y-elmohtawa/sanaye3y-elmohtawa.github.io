@@ -305,7 +305,10 @@
     '.topbar .brand{opacity:0;transition:opacity .3s ease}',
     '.topbar .brand.on{opacity:1}',
     '#name .name-page-in{position:sticky!important;top:0!important;height:100svh!important;overflow:hidden!important}',
-    '#name .open-lockup{will-change:auto!important;transform-origin:50% 50%!important;backface-visibility:visible!important;filter:none!important;contain:none!important}',
+    '#name .open-lockup{visibility:hidden!important;pointer-events:none!important}',
+    '#name #lk2{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100svh!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;pointer-events:none!important;transform-origin:50% 50%!important;will-change:transform,opacity;z-index:5!important}',
+    '#name #lk2 h1{margin:0!important;text-align:center!important;line-height:1!important;font-weight:400!important;white-space:nowrap!important}',
+    '#name #lk2 p{margin:14px 0 0!important;text-align:center!important;letter-spacing:.34em!important;text-transform:uppercase!important}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
     '#name .name-orange{',
     '  position:absolute!important;left:0!important;top:0!important;',
@@ -630,8 +633,41 @@
       pin.appendChild(f);
     }
     var fig = pin.querySelector('.name-orange');
-    var lh1 = lock.querySelector('h1');
-    var lp = lock.querySelector('.open-name-en');
+    if (!pin.querySelector('#lk2')) {
+      var sh1 = lock.querySelector('h1');
+      var sp = lock.querySelector('.open-name-en');
+      var c1 = sh1 ? getComputedStyle(sh1) : null;
+      var c2 = sp ? getComputedStyle(sp) : null;
+      var box = document.createElement('div');
+      box.id = 'lk2';
+      var ih = document.createElement('h1');
+      ih.setAttribute('dir', 'rtl');
+      ih.setAttribute('lang', 'ar');
+      if (c1) {
+        ih.style.fontFamily = c1.fontFamily;
+        ih.style.fontSize = c1.fontSize;
+        ih.style.lineHeight = c1.lineHeight;
+        ih.style.color = c1.color;
+        ih.style.fontWeight = c1.fontWeight;
+      }
+      ih.innerHTML = sh1 ? sh1.innerHTML : '';
+      box.appendChild(ih);
+      if (sp) {
+        var ip = document.createElement('p');
+        if (c2) {
+          ip.style.fontFamily = c2.fontFamily;
+          ip.style.fontSize = c2.fontSize;
+          ip.style.color = c2.color;
+          ip.style.letterSpacing = c2.letterSpacing;
+          ip.style.textTransform = c2.textTransform;
+        }
+        ip.textContent = sp.textContent;
+        box.appendChild(ip);
+      }
+      pin.appendChild(box);
+    }
+    var lh1 = pin.querySelector('#lk2 h1');
+    var lp = pin.querySelector('#lk2 p');
     if (lh1) lh1.style.removeProperty('font-size');
     if (lp) lp.style.removeProperty('font-size');
     var pr = pin.getBoundingClientRect();
@@ -653,9 +689,10 @@
     geo = {
       vw: vw, vh: vh, s1: s1, pinW: pr.width, pinH: pr.height,
       fw: fig.offsetWidth, fh: fig.offsetHeight,
-      /* travel is measured from the lockup's own resting centre, so a mis-measured pin can't push it off screen */
-      dx: tcx - lcx,
-      dy: tcy - lcy,
+      /* our own lockup is centred in a 100svh box, so the travel is from the viewport centre */
+      dx: (br ? br.left + br.width / 2 : vw - 30) - vw / 2,
+      dy: (br ? br.top + br.height / 2 : 92) - vh / 2,
+      lcx: lcx, lcy: lcy,
       fs: lh1 ? parseFloat(getComputedStyle(lh1).fontSize) || 0 : 0,
       fp: lp ? parseFloat(getComputedStyle(lp).fontSize) || 0 : 0,
       cornerW: vw < 860 ? 92 : 132,
@@ -678,15 +715,18 @@
     var vh = geo.vh;
     var p = Math.max(0, Math.min(1, sy / (0.55 * vh)));
     var e = p * p * (3 - 2 * p);
-    var kk = 1 - (1 - geo.s1) * e;
-    lock.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0)', 'important');
-    var lh1 = lock.querySelector('h1');
-    var lp = lock.querySelector('.open-name-en');
-    if (lh1 && geo.fs) lh1.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
-    if (lp && geo.fp) lp.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
-    /* hand over to the real corner badge as the name lands on it */
-    var fo = 1 - Math.max(0, Math.min(1, (e - 0.8) / 0.2));
-    lock.style.setProperty('opacity', fo.toFixed(3), 'important');
+    var own = name.querySelector('#lk2');
+    if (own) {
+      var kk = 1 - (1 - geo.s1) * e;
+      own.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0)', 'important');
+      var oh = own.querySelector('h1');
+      var op = own.querySelector('p');
+      if (oh && geo.fs) oh.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
+      if (op && geo.fp) op.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
+      /* hand over to the real corner badge as the name lands on it */
+      var fo = 1 - Math.max(0, Math.min(1, (e - 0.78) / 0.22));
+      own.style.setProperty('opacity', fo.toFixed(3), 'important');
+    }
     var titles = name.querySelector('.open-titles');
     var market = name.querySelector('.open-market');
     if (titles) titles.style.setProperty('opacity', String(1 - e), 'important');
