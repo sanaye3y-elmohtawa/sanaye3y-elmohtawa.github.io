@@ -306,6 +306,10 @@
     '.topbar .brand.on{opacity:1}',
     '#name .name-page-in{position:sticky!important;top:0!important;height:100svh!important;overflow:hidden!important}',
     '#name .open-lockup{visibility:hidden!important;pointer-events:none!important}',
+    '#name{position:relative!important;z-index:4!important}',
+    '#name #lk2 .lk-cap{margin:10px 0 0!important;text-align:center!important;line-height:1.5!important;opacity:.72!important;max-width:92vw!important}',
+    '#name .open-titles,#name .open-market{opacity:0!important}',
+    '.hero-wrap{margin-top:-460px!important;position:relative!important;z-index:1!important}',
     '#name #lk2{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100svh!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;pointer-events:none!important;transform-origin:50% 50%!important;will-change:transform,opacity;z-index:5!important}',
     '#name #lk2 h1{margin:0!important;text-align:center!important;line-height:1.18!important;font-weight:400!important;white-space:nowrap!important}',
     '#name #lk2 p{margin:26px 0 0!important;text-align:center!important;letter-spacing:.34em!important;text-transform:uppercase!important}',
@@ -386,8 +390,8 @@
     '  max-width:none!important;width:100%!important;',
     '  gap:var(--pg,12px)!important;padding:2px 0 0!important;scroll-snap-type:none!important;',
     '}',
-    '#name{height:calc(100svh + 120px)!important;min-height:calc(100svh + 120px)!important}',
-    '@media (max-width:860px){#name{height:calc(100svh + 90px)!important;min-height:calc(100svh + 90px)!important}}',
+    '#name{height:calc(100svh + 30px)!important;min-height:calc(100svh + 30px)!important}',
+    '@media (max-width:860px){#name{height:calc(100svh + 20px)!important;min-height:calc(100svh + 20px)!important}}',
     '#work .nb-strip{display:flex!important;gap:10px!important;margin:16px 0 20px!important;width:100%!important;align-items:stretch!important}',
     '#work .nb{flex:1 1 0!important;min-width:0!important;padding:12px 2px 0!important;border-top:1.5px solid rgba(24,20,16,.22)!important;display:flex!important;flex-direction:column!important;gap:4px!important}',
     '#work .nb-k{font-family:var(--serif,Georgia,serif)!important;font-size:clamp(22px,2.4vw,38px)!important;line-height:1.05!important;font-weight:400!important;letter-spacing:-.01em!important;color:inherit!important;display:block!important}',
@@ -671,6 +675,21 @@
         ip.textContent = sp.textContent;
         box.appendChild(ip);
       }
+      var capSrc = [['.open-titles', 'lk-cap-a'], ['.open-market', 'lk-cap-b']];
+      capSrc.forEach(function (pair) {
+        var src = lock.querySelector(pair[0]);
+        if (!src) return;
+        var sc = getComputedStyle(src);
+        var dv = document.createElement('div');
+        dv.className = 'lk-cap ' + pair[1];
+        dv.innerHTML = src.innerHTML;
+        dv.style.fontFamily = sc.fontFamily;
+        dv.style.fontSize = sc.fontSize;
+        dv.style.color = sc.color;
+        dv.style.letterSpacing = sc.letterSpacing;
+        dv.style.textTransform = sc.textTransform;
+        box.appendChild(dv);
+      });
       pin.appendChild(box);
     }
     var lh1 = pin.querySelector('#lk2 h1');
@@ -708,6 +727,12 @@
     };
   }
 
+  function bgRGB() {
+    var b = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+    if (!b || b.length < 3) return [244, 241, 234];
+    if (b.length > 3 && parseFloat(b[3]) === 0) return [244, 241, 234];
+    return [+b[0], +b[1], +b[2]];
+  }
   var raf = 0;
   function tickIntro() {
     raf = 0;
@@ -720,7 +745,7 @@
     if (pinEl && (geo.pinW !== pinEl.offsetWidth || geo.pinH !== pinEl.offsetHeight)) measureIntro(true);
     var sy = window.pageYOffset;
     var vh = geo.vh;
-    var p = Math.max(0, Math.min(1, sy / (0.55 * vh)));
+    var p = Math.max(0, Math.min(1, sy / (0.34 * vh)));
     var e = p * p * (3 - 2 * p);
     var own = name.querySelector('#lk2');
     var origH = lock.querySelector('h1');
@@ -739,10 +764,8 @@
       var fo = 1 - Math.max(0, Math.min(1, (e - 0.78) / 0.22));
       own.style.setProperty('opacity', fo.toFixed(3), 'important');
     }
-    var titles = name.querySelector('.open-titles');
-    var market = name.querySelector('.open-market');
-    if (titles) titles.style.setProperty('opacity', String(1 - e), 'important');
-    if (market) market.style.setProperty('opacity', String(1 - e), 'important');
+    var bgc = (geo && geo.bg) || [244, 241, 234];
+    name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - e).toFixed(3) + ')', 'important');
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.9);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
