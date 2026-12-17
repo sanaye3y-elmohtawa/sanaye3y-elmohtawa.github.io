@@ -324,7 +324,7 @@
     '  position:static!important;left:auto!important;right:auto!important;top:auto!important;',
     '  margin:0!important;padding:0!important;',
     '  display:block!important;white-space:normal!important;overflow-wrap:break-word!important;',
-    '  padding-left:.72em!important;text-indent:-.72em!important;font-size:.9em!important;margin-bottom:.24em!important;',
+    '  padding-left:.82em!important;text-indent:0!important;text-align:left!important;font-size:.9em!important;margin-bottom:.24em!important;',
     '  opacity:1;transform:none;',
     '  transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);',
     '}',
@@ -332,7 +332,7 @@
     '#work .work-intro .wl-dot{',
     '  width:.24em!important;height:.24em!important;',
     '  border-radius:2px!important;background:#bc6a30!important;margin-top:.42em!important;',
-    '  display:inline-block!important;margin-right:.34em!important;vertical-align:.14em!important;',
+    '  display:block!important;position:absolute!important;left:0!important;top:.42em!important;',
     '}',
     '#work .work-intro .wl-coda{',
     '  margin-top:.5em!important;padding-top:.72em!important;',
@@ -439,6 +439,39 @@
       while (s.firstChild) frag.appendChild(s.firstChild);
       s.parentNode.replaceChild(frag, s);
     });
+  }
+
+  /* marker highlights after the word-splitting spans are removed */
+  function paintWords() {
+    var stack = document.querySelector('#work .work-intro .wl-stack');
+    if (!stack) return 0;
+    var words = ['story', 'strategy', 'voice', 'ownership'];
+    var hits = 0;
+    words.forEach(function (w) {
+      var walker = document.createTreeWalker(stack, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode && node.parentNode.closest('.hlw')) continue;
+        var t = node.nodeValue;
+        var i = t.indexOf(w);
+        if (i < 0) continue;
+        var after = t.charAt(i + w.length);
+        if (after && /[a-z]/i.test(after)) continue;
+        var before = t.charAt(i - 1);
+        if (before && /[a-z]/i.test(before)) continue;
+        var span = document.createElement('span');
+        span.className = 'hlw';
+        span.textContent = w;
+        var rest = document.createTextNode(t.slice(i + w.length));
+        node.nodeValue = t.slice(0, i);
+        node.parentNode.insertBefore(span, node.nextSibling);
+        node.parentNode.insertBefore(rest, span.nextSibling);
+        hits++;
+        break;
+      }
+    });
+    if (hits) window.__workMarks = hits;
+    return hits;
   }
 
   /* ---- 3. four advancing lines + the closing line on its own ---- */
@@ -613,6 +646,7 @@
     swapPhotos();
     unwrapKw();
     buildStage();
+    paintWords();
     capsCta();
     footerWord();
     measureIntro();
