@@ -566,11 +566,11 @@
     var vh = geo.vh;
     var p = Math.max(0, Math.min(1, sy / (0.40 * vh)));
     var e = p * p * (3 - 2 * p);
-    lock.style.transform = 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0) scale(' + (1 - (1 - geo.s1) * e).toFixed(4) + ')';
+    lock.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0) scale(' + (1 - (1 - geo.s1) * e).toFixed(4) + ')', 'important');
     var titles = name.querySelector('.open-titles');
     var market = name.querySelector('.open-market');
-    if (titles) titles.style.opacity = String(1 - e);
-    if (market) market.style.opacity = String(1 - e);
+    if (titles) titles.style.setProperty('opacity', String(1 - e), 'important');
+    if (market) market.style.setProperty('opacity', String(1 - e), 'important');
     var q = Math.max(0, Math.min(1, (sy - 0.36 * vh) / (0.42 * vh)));
     var qe = q * q * (3 - 2 * q);
     var k = 1 - 0.58 * qe;
@@ -578,8 +578,8 @@
     var x1 = 30, y1 = 96;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
-    fig.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
-    fig.style.opacity = String(Math.min(1, q / 0.16));
+    fig.style.setProperty('transform', 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')', 'important');
+    fig.style.setProperty('opacity', String(Math.min(1, Math.max(0, (q - 0.02) / 0.16))), 'important');
     window.__introP = q;
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
