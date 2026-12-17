@@ -777,7 +777,10 @@
     var tgt = Math.min(1, 49 / boxW);
     var ps = 0.55 + (tgt - 0.55) * poe;
     var pinTop = pinEl ? pinEl.getBoundingClientRect().top : 73;
+    var pinLeft = pinEl ? pinEl.getBoundingClientRect().left : 0;
+    var wantLeft = (window.innerWidth <= 860) ? 18 : 96;
     fig.style.setProperty('top', (634 - sy - pinTop).toFixed(1) + 'px', 'important');
+    fig.style.setProperty('left', (wantLeft - pinLeft).toFixed(1) + 'px', 'important');
     fig.style.setProperty('transform', 'scale(' + ps.toFixed(4) + ')', 'important');
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
