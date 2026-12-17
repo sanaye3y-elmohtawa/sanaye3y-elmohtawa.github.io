@@ -764,7 +764,9 @@
       /* hand over to the real corner badge as the name lands on it */
       var fo = 1 - Math.max(0, Math.min(1, (e - 0.78) / 0.22));
       own.style.setProperty('opacity', '1', 'important');
-      if (oh) oh.style.setProperty('opacity', fo.toFixed(3), 'important');
+      [].slice.call(own.querySelectorAll('h1,p')).forEach(function (el) {
+        el.style.setProperty('opacity', fo.toFixed(3), 'important');
+      });
       var capFade = 1 - Math.max(0, Math.min(1, (sy - 130) / 60));
       [].slice.call(own.querySelectorAll('.lk-cap')).forEach(function (c) {
         c.style.setProperty('transform', 'none', 'important');
@@ -772,7 +774,10 @@
       });
     }
     var bgc = (geo && geo.bg) || [244, 241, 234];
-    name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - e).toFixed(3) + ')', 'important');
+    var isMob = window.innerWidth <= 860;
+    var bgF = e;
+    if (isMob) { var pm = Math.max(0, Math.min(1, sy / 560)); bgF = pm * pm * (3 - 2 * pm); }
+    name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - bgF).toFixed(3) + ')', 'important');
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.9);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
