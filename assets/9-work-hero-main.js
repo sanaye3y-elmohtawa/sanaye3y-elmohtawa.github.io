@@ -776,7 +776,7 @@
     var bgc = (geo && geo.bg) || [244, 241, 234];
     var isMob = window.innerWidth <= 860;
     var bgF = e;
-    if (isMob) { var pm = Math.max(0, Math.min(1, sy / 560)); bgF = pm * pm * (3 - 2 * pm); }
+    if (isMob) { var pm = Math.max(0, Math.min(1, (sy - 300) / 260)); bgF = pm * pm * (3 - 2 * pm); }
     name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - bgF).toFixed(3) + ')', 'important');
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.9);
