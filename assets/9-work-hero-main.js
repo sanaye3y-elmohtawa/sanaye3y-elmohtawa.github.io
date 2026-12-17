@@ -320,7 +320,7 @@
     '  margin:0!important;border-radius:20px!important;overflow:hidden!important;',
     '  box-shadow:0 30px 70px rgba(20,17,15,.22)!important;',
     '  pointer-events:none!important;will-change:transform,opacity;opacity:0;',
-    '  transform-origin:50% 50%!important;',
+    '  transform-origin:0 0!important;',
     '  z-index:2!important;',
     '}',
     '#name .name-orange img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}',
@@ -773,7 +773,9 @@
     /* phase 2: the circle appears top-left only after the name has landed top-right */
     var po = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
     var poe = po * po * (3 - 2 * po);
-    var ps = kt * (0.88 + 0.12 * poe);
+    var boxW = fig.offsetWidth || 330;
+    var tgt = Math.min(1, 49 / boxW);
+    var ps = 0.55 + (tgt - 0.55) * poe;
     fig.style.setProperty('transform', 'scale(' + ps.toFixed(4) + ')', 'important');
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
