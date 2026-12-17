@@ -309,7 +309,7 @@
     '#name .open-titles,#name .open-market{will-change:opacity}',
     '#name .name-orange{',
     '  position:absolute!important;left:0!important;top:0!important;',
-    '  width:min(36vw,330px)!important;aspect-ratio:3/4!important;',
+    '  width:min(36vw,330px)!important;height:min(36vw,330px)!important;aspect-ratio:1/1!important;',
     '  margin:0!important;border-radius:20px!important;overflow:hidden!important;',
     '  box-shadow:0 30px 70px rgba(20,17,15,.22)!important;',
     '  pointer-events:none!important;will-change:transform,opacity;opacity:0;',
@@ -682,7 +682,7 @@
     var qe = q * q * (3 - 2 * q);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
     var k = 1 - (1 - kt) * qe;
-    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.05;
+    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.06;
     var x1 = geo.cx, y1 = geo.cy;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
