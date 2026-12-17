@@ -278,3 +278,327 @@
   measureTops();
   kick();
 })();
+
+/* ============================================================
+   v3 — portfolio pass:
+   1) intro motion (lockup travels to the top right, orange
+      portrait rises and settles top left)
+   2) coffee photo instead of the dark portraits
+   3) the five lines as an advancing statement block + a lone
+      closing line
+   4) smaller post thumbnails so every post fits in its card
+   5) no fade-in on case content (nothing washed out, the
+      full-story control always painted)
+   6) "What I bring to the table" in the education treatment,
+      with the orange portrait beside it
+   7) the footer word in the education treatment
+   ============================================================ */
+(function () {
+  var COFFEE = '/assets/mustafa-coffee-teal.jpg';
+  var ORANGE = '/assets/mustafa-portrait-orange.jpg';
+
+  var CSS = [
+    /* ---- 1. intro ---- */
+    '#name{min-height:158svh!important;position:relative!important}',
+    '#name .name-page-in{position:sticky!important;top:0!important;height:100svh!important;overflow:hidden!important}',
+    '#name .open-lockup{will-change:transform;transform-origin:50% 50%}',
+    '#name .open-titles,#name .open-market{will-change:opacity}',
+    '#name .name-orange{',
+    '  position:absolute!important;left:50%!important;top:50%!important;',
+    '  width:min(36vw,330px)!important;aspect-ratio:3/4!important;',
+    '  margin:0!important;border-radius:20px!important;overflow:hidden!important;',
+    '  box-shadow:0 30px 70px rgba(20,17,15,.22)!important;',
+    '  pointer-events:none!important;will-change:transform,opacity;opacity:0;',
+    '  z-index:2!important;',
+    '}',
+    '#name .name-orange img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}',
+
+    /* ---- 2. no word jitter anywhere ---- */
+    '.kw{transform:none!important;translate:none!important;animation:none!important;transition:none!important}',
+    '#top .kw{opacity:1!important;color:inherit!important}',
+
+    /* ---- 3. the statement block ---- */
+    '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:3.5em!important}',
+    '#work .work-intro .wl-stage .wl-l{',
+    '  position:absolute!important;left:0!important;right:0!important;top:0!important;',
+    '  margin:0!important;padding:0!important;',
+    '  display:flex!important;align-items:flex-start!important;gap:.55em!important;',
+    '  opacity:0;transform:translate3d(0,14px,0);',
+    '  transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);',
+    '}',
+    '#work .work-intro .wl-stage .wl-l.is-on{opacity:1!important;transform:none!important}',
+    '#work .work-intro .wl-dot{',
+    '  flex:0 0 auto!important;width:.24em!important;height:.24em!important;',
+    '  border-radius:2px!important;background:#bc6a30!important;margin-top:.42em!important;',
+    '  display:inline-block!important;',
+    '}',
+    '#work .work-intro .wl-coda{',
+    '  margin-top:.5em!important;padding-top:.72em!important;',
+    '  border-top:1px solid rgba(20,17,15,.16)!important;',
+    '}',
+    '#work .work-intro .wl-coda .work-lede{',
+    '  opacity:1!important;transform:none!important;transition:none!important;',
+    '  font-size:.74em!important;line-height:1.24!important;color:#4d453e!important;',
+    '  font-style:italic!important;',
+    '}',
+    '@media (prefers-reduced-motion:reduce){',
+    '  #work .work-intro .wl-stage .wl-l{position:static!important;opacity:1!important;transform:none!important;margin-bottom:.28em!important}',
+    '  #work .work-intro .wl-stage{min-height:0!important}',
+    '}',
+
+    /* ---- 4. post thumbnails: about half size, wrapped, nothing cut off ---- */
+    '#work .case-samples{',
+    '  flex-wrap:wrap!important;overflow:visible!important;',
+    '  justify-content:center!important;align-items:flex-start!important;',
+    '  max-width:min(100%,1080px)!important;gap:10px!important;',
+    '  padding:2px 0 0!important;scroll-snap-type:none!important;',
+    '}',
+    '#work .case-samples figure{flex:0 0 auto!important;max-width:23%!important;margin:0!important}',
+    '#work .case-samples img{',
+    '  max-height:clamp(96px,11.5vw,148px)!important;',
+    '  width:auto!important;max-width:100%!important;height:auto!important;',
+    '  object-fit:contain!important;',
+    '}',
+    '#work .case-samples figcaption{font-size:9px!important;line-height:1.3!important;margin-top:4px!important}',
+    '#work .ias-grids{max-width:min(100%,430px)!important;gap:6px!important;margin-top:clamp(10px,1.6vw,18px)!important}',
+    '@media (max-width:900px){',
+    '  #work .case-samples figure{max-width:31%!important}',
+    '  #work .case-samples img{max-height:104px!important}',
+    '  #work .ias-grids{max-width:min(100%,290px)!important}',
+    '}',
+
+    /* ---- 5. nothing faded, nothing hidden: case content is static ---- */
+    '#work .case-inner{opacity:1!important}',
+    '#work .case-inner *{opacity:1!important;filter:none!important}',
+    '#work .case-inner .rv,#work .case-inner .rv-in,#work .case-inner .rv>*,#work .case-inner .w,#work .case-inner [class*="rv"]{',
+    '  opacity:1!important;transform:none!important;transition:none!important;filter:none!important;',
+    '}',
+    '#work .case-inner .cm-btn{opacity:1!important;visibility:visible!important;position:relative!important;z-index:6!important}',
+    '#work .case-inner .case-name .w{transition:none!important}',
+
+    /* ---- 6. what I bring to the table, education treatment ---- */
+    '#caps{padding-top:clamp(56px,9vh,112px)!important;padding-bottom:clamp(56px,9vh,112px)!important}',
+    '#caps .sec-head h2{font-size:clamp(2rem,4.1vw,3.35rem)!important;line-height:1.06!important;margin:0 0 clamp(26px,4.6vh,54px)!important}',
+    '#caps .caps-wrap{display:flex!important;align-items:flex-start!important;gap:clamp(26px,3.6vw,60px)!important}',
+    '#caps .caps-grid{flex:1 1 auto!important;min-width:0!important;gap:clamp(24px,3.2vw,50px) clamp(20px,2.8vw,44px)!important}',
+    '#caps .cap-n{font-size:11.5px!important;letter-spacing:.16em!important;color:#c9773f!important;font-weight:600!important}',
+    '#caps .cap h3{font-size:clamp(1.1rem,1.45vw,1.42rem)!important;margin:.34em 0 .5em!important}',
+    '#caps .cap p{font-size:clamp(.94rem,1.02vw,1.04rem)!important;line-height:1.62!important;max-width:33ch!important;opacity:.82}',
+    '#caps .caps-cta{',
+    '  flex:0 0 min(23vw,290px)!important;position:relative!important;display:block!important;',
+    '  border-radius:20px!important;overflow:hidden!important;aspect-ratio:3/4!important;',
+    '  box-shadow:0 24px 60px rgba(0,0,0,.35)!important;',
+    '}',
+    '#caps .caps-cta img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}',
+    '#caps .caps-cta .caps-cta-arrow{',
+    '  position:absolute!important;right:14px!important;bottom:14px!important;',
+    '  width:38px!important;height:38px!important;border-radius:50%!important;',
+    '  display:grid!important;place-items:center!important;',
+    '  background:#f7f4ef!important;color:#14110f!important;font-size:17px!important;line-height:1!important;',
+    '}',
+    '@media (max-width:860px){',
+    '  #caps .caps-wrap{flex-direction:column!important}',
+    '  #caps .caps-cta{flex:0 0 auto!important;width:min(100%,260px)!important;align-self:flex-start!important}',
+    '}',
+
+    /* ---- 7. the footer word ---- */
+    '#contact .role-ar{',
+    '  font-family:ArefRuqaaSite,"Aref Ruqaa",Georgia,serif!important;font-weight:700!important;',
+    '  font-size:clamp(44px,7.4vw,110px)!important;line-height:1.02!important;',
+    '  color:#f7f4ef!important;margin:0 0 8px!important;letter-spacing:0!important;',
+    '  text-align:right!important;direction:rtl!important;',
+    '}',
+    '#contact .contact-photo img{object-position:50% 30%!important}'
+  ].join('\n');
+
+  function css() {
+    var s = document.getElementById('work-hero-css3');
+    if (!s) { s = document.createElement('style'); s.id = 'work-hero-css3'; }
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  /* ---- 2. the dark portraits give way to the coffee photo ---- */
+  function swapPhotos() {
+    var a = document.querySelector('#top .open-photo img');
+    if (a && a.getAttribute('src') !== COFFEE) a.setAttribute('src', COFFEE);
+    var b = document.querySelector('#work .work-intro .intro-photo img');
+    if (b && b.getAttribute('src') !== COFFEE) b.setAttribute('src', COFFEE);
+    var c = document.querySelector('#contact .contact-photo img');
+    if (c && c.getAttribute('src') !== ORANGE) c.setAttribute('src', ORANGE);
+  }
+
+  /* ---- jitter: unwrap the per-word spans outside the intro ---- */
+  function unwrapKw() {
+    var spans = [].slice.call(document.querySelectorAll('span.kw'));
+    spans.forEach(function (s) {
+      if (s.closest('#work')) return;
+      if (!s.parentNode) return;
+      s.parentNode.replaceChild(document.createTextNode(s.textContent), s);
+    });
+  }
+
+  /* ---- 3. four advancing lines + the closing line on its own ---- */
+  function buildStage() {
+    var stack = document.querySelector('#work .work-intro .wl-stack');
+    if (!stack || stack.getAttribute('data-v3')) return;
+    var lines = [].slice.call(stack.querySelectorAll(':scope > .work-lede'));
+    if (lines.length < 5) return;
+    stack.setAttribute('data-v3', '1');
+    var stage = document.createElement('div');
+    stage.className = 'wl-stage';
+    lines.slice(0, 4).forEach(function (p, i) {
+      var row = document.createElement('p');
+      row.className = 'wl-l' + (i === 0 ? ' is-on' : '');
+      var dot = document.createElement('span');
+      dot.className = 'wl-dot';
+      row.appendChild(dot);
+      while (p.firstChild) row.appendChild(p.firstChild);
+      if (p.parentNode) p.parentNode.removeChild(p);
+      stage.appendChild(row);
+    });
+    var coda = document.createElement('div');
+    coda.className = 'wl-coda';
+    var last = lines[4];
+    if (last.parentNode) last.parentNode.removeChild(last);
+    coda.appendChild(last);
+    stack.appendChild(stage);
+    stack.appendChild(coda);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = [].slice.call(stage.children), idx = 0;
+    setInterval(function () {
+      els[idx].classList.remove('is-on');
+      idx = (idx + 1) % els.length;
+      els[idx].classList.add('is-on');
+    }, 3400);
+  }
+
+  /* ---- 6. orange portrait beside the blocks ---- */
+  function capsCta() {
+    var caps = document.querySelector('#caps');
+    if (!caps || caps.querySelector('.caps-wrap')) return;
+    var grid = caps.querySelector('.caps-grid');
+    if (!grid) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'caps-wrap';
+    caps.insertBefore(wrap, grid);
+    wrap.appendChild(grid);
+    var a = document.createElement('a');
+    a.className = 'caps-cta magnet';
+    a.href = '#contact';
+    a.setAttribute('aria-label', 'Get in touch');
+    var img = document.createElement('img');
+    img.src = ORANGE;
+    img.alt = 'Mustafa Mahmoud';
+    var arrow = document.createElement('span');
+    arrow.className = 'caps-cta-arrow';
+    arrow.textContent = '\u2197';
+    a.appendChild(img);
+    a.appendChild(arrow);
+    wrap.appendChild(a);
+  }
+
+  /* ---- 7. the footer word ---- */
+  function footerWord() {
+    var sub = document.querySelector('#contact .contact-sub');
+    if (!sub || document.querySelector('#contact .role-ar')) return;
+    var span = sub.querySelector('span[lang="ar"]');
+    if (!span) return;
+    var word = span.textContent.trim();
+    var h = document.createElement('div');
+    h.className = 'role-ar';
+    h.setAttribute('lang', 'ar');
+    h.setAttribute('dir', 'auto');
+    h.textContent = word;
+    sub.parentNode.insertBefore(h, sub);
+    var next = span.nextSibling;
+    if (span.parentNode) span.parentNode.removeChild(span);
+    if (next && next.nodeType === 3 && /^\s*\u00b7\s*$/.test(next.textContent)) {
+      if (next.parentNode) next.parentNode.removeChild(next);
+    }
+  }
+
+  /* ---- 1. intro motion ---- */
+  var geo = null;
+  function measureIntro() {
+    var name = document.querySelector('#name');
+    var lock = document.querySelector('#name .open-lockup');
+    var pin = document.querySelector('#name .name-page-in');
+    if (!name || !lock || !pin) return;
+    if (!pin.querySelector('.name-orange')) {
+      var f = document.createElement('figure');
+      f.className = 'name-orange';
+      var im = document.createElement('img');
+      im.src = ORANGE;
+      im.alt = 'Mustafa Mahmoud';
+      f.appendChild(im);
+      pin.appendChild(f);
+    }
+    var prev = lock.style.transform;
+    lock.style.transform = 'none';
+    var lr = lock.getBoundingClientRect();
+    lock.style.transform = prev;
+    var fig = pin.querySelector('.name-orange');
+    var fw = fig.offsetWidth, fh = fig.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s1 = vw < 860 ? 0.34 : 0.40;
+    geo = {
+      vw: vw, vh: vh, s1: s1,
+      lw: lr.width, lh: lr.height,
+      lcx: lr.left + lr.width / 2, lcy: lr.top + lr.height / 2,
+      dx: (vw - 30 - (lr.width * s1) / 2) - (lr.left + lr.width / 2),
+      dy: (86 + (lr.height * s1) / 2) - (lr.top + lr.height / 2),
+      fw: fw, fh: fh
+    };
+  }
+
+  var raf = 0;
+  function tickIntro() {
+    raf = 0;
+    var name = document.querySelector('#name');
+    if (!name || !geo) return;
+    var lock = name.querySelector('.open-lockup');
+    var fig = name.querySelector('.name-orange');
+    if (!lock || !fig) return;
+    var sy = window.pageYOffset;
+    var vh = geo.vh;
+    var p = Math.max(0, Math.min(1, sy / (0.55 * vh)));
+    var e = p * p * (3 - 2 * p);
+    lock.style.transform = 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0) scale(' + (1 - (1 - geo.s1) * e).toFixed(4) + ')';
+    var titles = name.querySelector('.open-titles');
+    var market = name.querySelector('.open-market');
+    if (titles) titles.style.opacity = String(1 - e);
+    if (market) market.style.opacity = String(1 - e);
+    var q = Math.max(0, Math.min(1, (sy - 0.34 * vh) / (0.5 * vh)));
+    var qe = q * q * (3 - 2 * q);
+    var k = 1 - 0.6 * qe;
+    var x0 = -geo.fw / 2, y0 = -geo.fh / 2 + 0.52 * vh;
+    var x1 = -geo.vw / 2 + 30 + geo.fw * 0.4 / 2;
+    var y1 = -geo.vh / 2 + 92 + geo.fh * 0.4 / 2;
+    var x = x0 + (x1 - x0) * qe;
+    var y = y0 + (y1 - y0) * qe;
+    fig.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
+    fig.style.opacity = String(Math.min(1, q / 0.22) * (1 - Math.max(0, (q - 0.94) / 0.06)));
+    window.__introP = q;
+  }
+  function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
+
+  function apply() {
+    css();
+    swapPhotos();
+    unwrapKw();
+    buildStage();
+    capsCta();
+    footerWord();
+    measureIntro();
+    kickIntro();
+  }
+
+  window.addEventListener('scroll', kickIntro, { passive: true });
+  window.addEventListener('resize', function () { measureIntro(); kickIntro(); });
+  apply();
+  document.addEventListener('DOMContentLoaded', apply);
+  window.addEventListener('load', apply);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { apply(); measureIntro(); kickIntro(); });
+  var tries = 0, iv = setInterval(function () { apply(); if (++tries > 30) clearInterval(iv); }, 500);
+})();
