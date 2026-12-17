@@ -316,7 +316,7 @@
 
     /* ---- 2. no word jitter anywhere ---- */
     '.kw{transform:none!important;translate:none!important;animation:none!important;transition:none!important}',
-    '#top .kw{opacity:1!important;color:inherit!important}',
+    '#top .kw,#work .kw{opacity:1!important;color:inherit!important;text-shadow:none!important}',
 
     /* ---- 3. the statement block ---- */
     '#work .work-intro .wl-stage{position:relative!important;display:block!important;min-height:0!important}',
@@ -434,9 +434,10 @@
   function unwrapKw() {
     var spans = [].slice.call(document.querySelectorAll('span.kw'));
     spans.forEach(function (s) {
-      if (s.closest('#work')) return;
       if (!s.parentNode) return;
-      s.parentNode.replaceChild(document.createTextNode(s.textContent), s);
+      var frag = document.createDocumentFragment();
+      while (s.firstChild) frag.appendChild(s.firstChild);
+      s.parentNode.replaceChild(frag, s);
     });
   }
 
