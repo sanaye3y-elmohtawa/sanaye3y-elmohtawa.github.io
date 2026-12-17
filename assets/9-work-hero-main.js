@@ -725,6 +725,7 @@
       if (!c) { for (var k = maxC; k >= 2; k--) { if (n % k === 0) { c = k; break; } } }
       if (!c) c = maxC;
       var pg = mobile ? 8 : 12;
+      box.style.removeProperty('max-width');
       var bw = box.clientWidth || box.getBoundingClientRect().width || (mobile ? 350 : 1092);
       if (bw > bwMax) bwMax = bw;
       if (bw > 200) ws.push(bw);
