@@ -381,7 +381,7 @@
     '  gap:var(--pg,12px)!important;padding:2px 0 0!important;scroll-snap-type:none!important;',
     '}',
     '#work .case-samples figure{',
-    '  flex:0 0 calc((100% - (var(--pc,5) - 1) * var(--pg,12px)) / var(--pc,5))!important;',
+    '  flex:0 0 min(calc((100% - (var(--pc,5) - 1) * var(--pg,12px)) / var(--pc,5)), 210px)!important;',
     '  max-width:none!important;width:auto!important;margin:0!important;',
     '}',
     '#work .case-samples img{',
@@ -694,7 +694,14 @@
     var maxC = mobile ? 3 : 5;
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card) {
       var box = card.querySelector('.case-samples');
-      if (!box) return;
+      if (!box) {
+        var inner = card.querySelector('.case-inner') || card;
+        var btn0 = inner.querySelector('.cm-btn');
+        box = document.createElement('div');
+        box.className = 'case-samples';
+        if (btn0 && btn0.parentNode) btn0.parentNode.insertBefore(box, btn0);
+        else inner.appendChild(box);
+      }
       if (box.querySelectorAll('figure').length < 2) {
         var grids = card.querySelectorAll('.ias-grids');
         [].slice.call(grids).forEach(function (g) {
