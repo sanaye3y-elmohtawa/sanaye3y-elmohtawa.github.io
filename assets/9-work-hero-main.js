@@ -678,16 +678,14 @@
     if (market) market.style.setProperty('opacity', String(1 - e), 'important');
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.9);
-    var q = Math.max(0, Math.min(1, sy / (0.55 * vh)));
-    var qe = q * q * (3 - 2 * q);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
-    var k = 1 - (1 - kt) * qe;
-    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.06;
-    var x1 = geo.cx, y1 = geo.cy;
-    var x = x0 + (x1 - x0) * qe;
-    var y = y0 + (y1 - y0) * qe;
-    fig.style.setProperty('transform', 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')', 'important');
-    fig.style.setProperty('opacity', '1', 'important');
+    /* phase 2: the circle appears top-left only after the name has landed top-right */
+    var po = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
+    var poe = po * po * (3 - 2 * po);
+    var ps = kt * (0.88 + 0.12 * poe);
+    fig.style.setProperty('transform', 'translate3d(' + geo.cx + 'px,' + geo.cy + 'px,0) scale(' + ps.toFixed(4) + ')', 'important');
+    fig.style.setProperty('opacity', poe.toFixed(3), 'important');
+    var q = p;
     window.__introP = q;
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
