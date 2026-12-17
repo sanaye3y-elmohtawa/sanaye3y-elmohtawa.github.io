@@ -304,11 +304,12 @@
     '#name .open-lockup{will-change:transform;transform-origin:50% 50%}',
     '#name .open-titles,#name .open-market{will-change:opacity}',
     '#name .name-orange{',
-    '  position:absolute!important;left:50%!important;top:50%!important;',
+    '  position:absolute!important;left:0!important;top:0!important;',
     '  width:min(36vw,330px)!important;aspect-ratio:3/4!important;',
     '  margin:0!important;border-radius:20px!important;overflow:hidden!important;',
     '  box-shadow:0 30px 70px rgba(20,17,15,.22)!important;',
     '  pointer-events:none!important;will-change:transform,opacity;opacity:0;',
+    '  transform-origin:0 0!important;',
     '  z-index:2!important;',
     '}',
     '#name .name-orange img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}',
@@ -522,9 +523,9 @@
   var geo = null;
   function measureIntro() {
     var name = document.querySelector('#name');
-    var lock = document.querySelector('#name .open-lockup');
-    var pin = document.querySelector('#name .name-page-in');
-    if (!name || !lock || !pin) return;
+    var pin = name && name.querySelector('.name-page-in');
+    var lock = name && name.querySelector('.open-lockup');
+    if (!name || !pin || !lock) return;
     if (!pin.querySelector('.name-orange')) {
       var f = document.createElement('figure');
       f.className = 'name-orange';
@@ -534,21 +535,22 @@
       f.appendChild(im);
       pin.appendChild(f);
     }
+    var fig = pin.querySelector('.name-orange');
+    var pr = pin.getBoundingClientRect();
     var prev = lock.style.transform;
     lock.style.transform = 'none';
     var lr = lock.getBoundingClientRect();
     lock.style.transform = prev;
-    var fig = pin.querySelector('.name-orange');
-    var fw = fig.offsetWidth, fh = fig.offsetHeight;
     var vw = window.innerWidth, vh = window.innerHeight;
-    var s1 = vw < 860 ? 0.34 : 0.40;
+    var s1 = vw < 860 ? 0.34 : 0.42;
+    var lw = lr.width, lh = lr.height;
+    var lcx = lr.left - pr.left + lw / 2;
+    var lcy = lr.top - pr.top + lh / 2;
     geo = {
-      vw: vw, vh: vh, s1: s1,
-      lw: lr.width, lh: lr.height,
-      lcx: lr.left + lr.width / 2, lcy: lr.top + lr.height / 2,
-      dx: (vw - 30 - (lr.width * s1) / 2) - (lr.left + lr.width / 2),
-      dy: (86 + (lr.height * s1) / 2) - (lr.top + lr.height / 2),
-      fw: fw, fh: fh
+      vh: vh, s1: s1, pinW: pr.width, pinH: pr.height,
+      fw: fig.offsetWidth, fh: fig.offsetHeight,
+      dx: (pr.width - 30 - (lw * s1) / 2) - lcx,
+      dy: (92 + (lh * s1) / 2) - lcy
     };
   }
 
@@ -569,16 +571,15 @@
     var market = name.querySelector('.open-market');
     if (titles) titles.style.opacity = String(1 - e);
     if (market) market.style.opacity = String(1 - e);
-    var q = Math.max(0, Math.min(1, (sy - 0.38 * vh) / (0.40 * vh)));
+    var q = Math.max(0, Math.min(1, (sy - 0.36 * vh) / (0.42 * vh)));
     var qe = q * q * (3 - 2 * q);
-    var k = 1 - 0.6 * qe;
-    var x0 = -geo.fw / 2, y0 = -geo.fh / 2 + 0.95 * vh;
-    var x1 = -geo.vw / 2 + 30 + geo.fw * 0.4 / 2;
-    var y1 = -geo.vh / 2 + 92 + geo.fh * 0.4 / 2;
+    var k = 1 - 0.58 * qe;
+    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH + 60;
+    var x1 = 30, y1 = 96;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
     fig.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
-    fig.style.opacity = String(Math.min(1, q / 0.18) * (1 - Math.max(0, (q - 0.95) / 0.05)));
+    fig.style.opacity = String(Math.min(1, q / 0.16));
     window.__introP = q;
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
