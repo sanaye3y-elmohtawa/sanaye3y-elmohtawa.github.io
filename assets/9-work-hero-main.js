@@ -374,6 +374,9 @@
     '}',
 
     /* ---- 4. one post grid for every card: even rows, one tile size ---- */
+    '#name .name-orange, #name .name-orange img{border-radius:50%!important}',
+    '#name .name-orange{overflow:hidden!important}',
+    '#name .name-orange img{object-fit:cover!important;width:100%!important;height:100%!important}',
     '#work .case-samples{',
     '  display:flex!important;flex-wrap:wrap!important;overflow:visible!important;',
     '  justify-content:center!important;align-items:flex-start!important;',
@@ -666,7 +669,7 @@
     if (pinEl && (geo.pinW !== pinEl.offsetWidth || geo.pinH !== pinEl.offsetHeight)) measureIntro(true);
     var sy = window.pageYOffset;
     var vh = geo.vh;
-    var p = Math.max(0, Math.min(1, sy / (0.40 * vh)));
+    var p = Math.max(0, Math.min(1, sy / (0.55 * vh)));
     var e = p * p * (3 - 2 * p);
     lock.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0) scale(' + (1 - (1 - geo.s1) * e).toFixed(4) + ')', 'important');
     var titles = name.querySelector('.open-titles');
@@ -675,16 +678,16 @@
     if (market) market.style.setProperty('opacity', String(1 - e), 'important');
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.9);
-    var q = Math.max(0, Math.min(1, (sy - 0.05 * vh) / (0.62 * vh)));
+    var q = Math.max(0, Math.min(1, sy / (0.55 * vh)));
     var qe = q * q * (3 - 2 * q);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
     var k = 1 - (1 - kt) * qe;
-    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.56;
+    var x0 = (geo.pinW - geo.fw) / 2, y0 = geo.pinH * 0.30;
     var x1 = geo.cx, y1 = geo.cy;
     var x = x0 + (x1 - x0) * qe;
     var y = y0 + (y1 - y0) * qe;
     fig.style.setProperty('transform', 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')', 'important');
-    fig.style.setProperty('opacity', String(Math.min(1, Math.max(0, (q - 0.0) / 0.10))), 'important');
+    fig.style.setProperty('opacity', '1', 'important');
     window.__introP = q;
   }
   function kickIntro() { if (!raf) raf = requestAnimationFrame(tickIntro); }
