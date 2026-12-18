@@ -844,8 +844,7 @@
 
   /* number blocks: the case's own figures as blocks, never as sentences */
   var NB = {
-    2: [['EGP 70K', 'Starting monthly sales'], ['+400%', 'First-month growth'], ['EGP 1M+', 'Monthly sales, month 3']],
-    5: [['1,237', 'Instagram followers']]
+    2: [['EGP 70K', 'Starting monthly sales'], ['+400%', 'First-month growth'], ['EGP 1M+', 'Monthly sales, month 3']]
   };
   function numBlocks() {
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card, i) {
