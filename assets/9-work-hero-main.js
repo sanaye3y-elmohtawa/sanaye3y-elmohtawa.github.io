@@ -6,6 +6,8 @@
     + '#work .case .case-samples > figure > img{display:block;width:100%;height:100%;object-fit:cover;}'
     + '#work .case .case-samples > figure > a.mx-link{position:absolute;inset:0;z-index:3;background:transparent!important;}'
     + '#work .case .ias-grids{display:none!important;}'
+    + '#work .case.mx-flow{height:auto!important;}'
+    + '#work .case.mx-flow .case-pin{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;align-items:flex-start!important;}'
     + '.cm-overlay h4{margin-top:23px!important;}'
     + '.cm-overlay > :first-child h4:first-child{margin-top:0!important;}'
     + '#work .cm-overlay > * + h4{margin-top:34px!important;}'
@@ -21,7 +23,7 @@
   put();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put);
   window.addEventListener('load', put);
-  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(function () { if (window.__mxSync) window.__mxSync(); if (window.__mxBrands) window.__mxBrands(); }, t); });
+  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(function () { if (window.__mxSync) window.__mxSync(); if (window.__mxBrands) window.__mxBrands(); if (window.__mxPins) window.__mxPins(); }, t); });
 })();
 
 /* Work intro: full-viewport hero section (photo left, big display type right),
@@ -1050,6 +1052,17 @@
     });
   }
   window.__mxBrands = brandLinks;
+
+  /* Cards whose content is taller than their pinned box: release the pin so every post is reachable. */
+  function releasePins() {
+    [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card) {
+      var pin = card.querySelector('.case-pin');
+      if (!pin) return;
+      if (pin.scrollHeight > pin.clientHeight + 4) card.classList.add('mx-flow');
+      else card.classList.remove('mx-flow');
+    });
+  }
+  window.__mxPins = releasePins;
   window.__mxSync = syncGrid;
   function storyEntry() {
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (c) {
@@ -1186,6 +1199,7 @@ var MX_NUM = {
     brandLinks();
     storyNumbers();
     storyBlocks();
+    releasePins();
     storyNumbers();
     setTimeout(storyNumbers, 600); setTimeout(storyNumbers, 1200); setTimeout(storyNumbers, 1900);
     measureIntro();
@@ -1193,7 +1207,7 @@ var MX_NUM = {
   }
 
   window.addEventListener('scroll', kickIntro, { passive: true });
-  window.addEventListener('resize', function () { gridCases(); measureIntro(true); kickIntro(); });
+  window.addEventListener('resize', function () { gridCases(); measureIntro(true); kickIntro(); if (window.__mxPins) window.__mxPins(); });
   hookStory();
   apply();
   document.addEventListener('DOMContentLoaded', apply);
