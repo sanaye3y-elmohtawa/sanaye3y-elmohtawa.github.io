@@ -32,8 +32,9 @@
         #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
         #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
       }
-      /* the stacked cards are placed by sticky alone: no per-frame transforms a fast scroll can leave half-way */
+      /* the cards are placed by sticky alone; the motion rides on the card body, recomputed from the live scroll */
       #work .case .case-pin { transform: none !important; opacity: 1 !important; }
+      #work .case .case-inner { transform-origin: 50% 0 !important; will-change: transform, opacity; }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
@@ -57,6 +58,53 @@
     </script>
     <script defer src="./motion.js"></script>
     <script defer src="./assets/9-work-hero-main.js?v=n100"></script>
+    <script>
+      /* card motion: every card's state is read from the scroll position on the current frame,
+         so a jump lands correct on the next frame instead of being left half-way */
+      (function () {
+        var cases = [];
+        var tick = 0;
+        function collect() {
+          cases = [].slice.call(document.querySelectorAll('#work .case'));
+        }
+        function paint() {
+          tick = 0;
+          if (!cases.length) collect();
+          if (!cases.length) return;
+          var vh = window.innerHeight || 800;
+          var work = document.querySelector('#work');
+          if (!work) return;
+          var wr = work.getBoundingClientRect();
+          if (wr.bottom < -vh || wr.top > vh * 2) return; /* far from the cards: nothing to paint */
+          for (var i = 0; i < cases.length; i++) {
+            var body = cases[i].querySelector('.case-inner');
+            if (!body) continue;
+            var next = cases[i + 1];
+            var c = 0;
+            if (next) {
+              var nt = next.getBoundingClientRect().top;
+              c = (vh - nt) / vh;
+              c = c < 0 ? 0 : (c > 1 ? 1 : c);
+            }
+            if (c < 0.001) {
+              if (body.style.transform) { body.style.removeProperty('transform'); body.style.removeProperty('opacity'); }
+              continue;
+            }
+            body.style.setProperty('transform', 'scale(' + (1 - 0.05 * c).toFixed(4) + ')', 'important');
+            body.style.setProperty('opacity', (1 - 0.42 * c).toFixed(3), 'important');
+          }
+        }
+        function kick() { if (!tick) tick = requestAnimationFrame(paint); }
+        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('resize', function () { collect(); kick(); }, { passive: true });
+        window.addEventListener('load', function () { collect(); kick(); });
+        document.addEventListener('scrollend', kick);
+        setInterval(kick, 150); /* safety net: any missed frame corrects itself */
+        var t = setInterval(function () {
+          if (document.querySelector('#work .case')) { collect(); clearInterval(t); kick(); }
+        }, 200);
+      })();
+    </script>
     <script>
       /* keep the settled portrait on the mark's line: same centre at every width */
       (function () {
