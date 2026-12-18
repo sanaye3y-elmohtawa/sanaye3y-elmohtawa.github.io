@@ -964,6 +964,71 @@
     });
   }
 
+
+  /* Full Story entry: the original CTA sits at the very bottom of each card and the
+     next stacked card covers it, so mirror it next to the card header. */
+  function storyEntry() {
+    [].slice.call(document.querySelectorAll('#work .case')).forEach(function (c) {
+      var inner = c.querySelector('.case-inner'); if (!inner) return;
+      if (inner.querySelector('.cm-btn-top')) return;
+      var b = inner.querySelector('.cm-btn'); if (!b) return;
+      var anchor = inner.querySelector('.case-thesis') || inner.querySelector('.case-name');
+      if (!anchor) return;
+      var t = b.cloneNode(true);
+      t.classList.add('cm-btn-top');
+      t.removeAttribute('id');
+      t.setAttribute('style', 'position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:18px 0 6px!important;display:inline-flex!important;z-index:30!important;');
+      t.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); b.click(); });
+      anchor.parentNode.insertBefore(t, anchor.nextSibling);
+    });
+  }
+
+  /* Meftahak results inside its Full Story: the progression line becomes number blocks.
+     Same figures, same order, same words; nothing added. */
+  function storyBlocks() {
+    var ovs = [].slice.call(document.querySelectorAll('.cm-overlay')).filter(function (o) { return o.offsetWidth || o.offsetHeight; });
+    ovs.forEach(function (o) {
+      if (o.querySelector('.mx-prog')) return;
+      var ps = [].slice.call(o.querySelectorAll('p')), target = null;
+      for (var i = 0; i < ps.length; i++) {
+        var t = (ps[i].textContent || '').trim();
+        if (/^EGP\s*300K/.test(t) && t.indexOf('\u2192') > -1) { target = ps[i]; break; }
+      }
+      if (!target) return;
+      var vals = target.textContent.split('\u2192').map(function (x) { return x.trim(); }).filter(Boolean);
+      if (vals.length < 2) return;
+      var dark = true;
+      var m = (getComputedStyle(o).backgroundColor || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      if (m) { dark = ((+m[1]) * 0.299 + (+m[2]) * 0.587 + (+m[3]) * 0.114) < 140; }
+      var row = document.createElement('div');
+      row.className = 'mx-prog';
+      row.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 22px;');
+      vals.forEach(function (v, idx) {
+        if (idx) {
+          var a = document.createElement('span');
+          a.textContent = '\u2192';
+          a.setAttribute('style', 'font-size:19px;opacity:.5;color:' + (dark ? '#fff' : '#111'));
+          row.appendChild(a);
+        }
+        var bd = document.createElement('div');
+        bd.textContent = v;
+        bd.setAttribute('style', 'padding:14px 20px;border-radius:14px;border:1px solid ' + (dark ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.14)') + ';background:' + (dark ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.035)') + ';font-size:clamp(19px,2.4vw,28px);font-weight:600;line-height:1;white-space:nowrap;letter-spacing:.01em;');
+        row.appendChild(bd);
+      });
+      target.parentNode.insertBefore(row, target.nextSibling);
+      target.style.setProperty('display', 'none', 'important');
+    });
+  }
+
+  function hookStory() {
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (!t.closest('.cm-btn, .cm-btn-top')) return;
+      setTimeout(storyBlocks, 500); setTimeout(storyBlocks, 1100); setTimeout(storyBlocks, 1800);
+    }, true);
+  }
+
   function apply() {
     css();
     swapPhotos();
@@ -975,12 +1040,15 @@
     gridCases();
     numBlocks();
     markSpace();
+    storyEntry();
+    storyBlocks();
     measureIntro();
     kickIntro();
   }
 
   window.addEventListener('scroll', kickIntro, { passive: true });
   window.addEventListener('resize', function () { gridCases(); measureIntro(true); kickIntro(); });
+  hookStory();
   apply();
   document.addEventListener('DOMContentLoaded', apply);
   window.addEventListener('load', apply);
