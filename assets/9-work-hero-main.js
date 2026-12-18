@@ -1,4 +1,26 @@
 
+(function () {
+  var css = ''
+    + '#work .case .case-samples{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}'
+    + '#work .case .case-samples > figure{position:relative!important;margin:0!important;overflow:hidden;}'
+    + '#work .case .case-samples > figure > img{display:block;width:100%;height:100%;object-fit:cover;}'
+    + '#work .case .case-samples > figure > a.mx-link{position:absolute;inset:0;z-index:3;background:transparent!important;}'
+    + '#work .case .ias-grids{display:none!important;}'
+    + '@media (max-width:860px){#work .case .case-samples{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}}';
+  function put() {
+    var old = document.getElementById('mx-grid-css');
+    if (old) old.parentNode.removeChild(old);
+    var st = document.createElement('style');
+    st.id = 'mx-grid-css';
+    st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  put();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put);
+  window.addEventListener('load', put);
+  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(function () { if (window.__mxSync) window.__mxSync(); }, t); });
+})();
+
 /* Work intro: full-viewport hero section (photo left, big display type right),
    scroll transition into the cases, marker highlights on four phrases.
    Copy is never edited: words are only wrapped in spans for painting. */
@@ -971,6 +993,33 @@
 
   /* Full Story entry: the original CTA sits at the very bottom of each card and the
      next stacked card covers it, so mirror it next to the card header. */
+
+  /* Synchronised sample grid: rebuild tiles so each image carries its own link. */
+  function syncGrid() {
+    var cards = [].slice.call(document.querySelectorAll('#work .case'));
+    cards.forEach(function (card) {
+      var figs = [].slice.call(card.querySelectorAll('.case-samples > figure'));
+      var wrap = card.querySelector('.ias-grids');
+      if (!figs.length || !wrap) return;
+      var links = [].slice.call(wrap.querySelectorAll('.media-link'));
+      if (links.length !== figs.length) return;
+      if (card.getAttribute('data-mx-grid') === '1') return;
+      figs.forEach(function (fig, i) {
+        var src = links[i];
+        var a = document.createElement('a');
+        a.className = 'mx-link';
+        a.setAttribute('href', src.getAttribute('href') || '#');
+        a.setAttribute('target', src.getAttribute('target') || '_blank');
+        a.setAttribute('rel', src.getAttribute('rel') || 'noopener noreferrer');
+        a.setAttribute('aria-label', src.getAttribute('aria-label') || 'Open the original post');
+        fig.style.position = 'relative';
+        fig.appendChild(a);
+      });
+      wrap.style.display = 'none';
+      card.setAttribute('data-mx-grid', '1');
+    });
+  }
+  window.__mxSync = syncGrid;
   function storyEntry() {
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (c) {
       var inner = c.querySelector('.case-inner'); if (!inner) return;
@@ -1046,6 +1095,7 @@
     numBlocks();
     markSpace();
     storyEntry();
+    syncGrid();
     storyBlocks();
     measureIntro();
     kickIntro();
