@@ -18,7 +18,7 @@
   put();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put);
   window.addEventListener('load', put);
-  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(function () { if (window.__mxSync) window.__mxSync(); }, t); });
+  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(function () { if (window.__mxSync) window.__mxSync(); if (window.__mxBrands) window.__mxBrands(); }, t); });
 })();
 
 /* Work intro: full-viewport hero section (photo left, big display type right),
@@ -1019,6 +1019,34 @@
       card.setAttribute('data-mx-grid', '1');
     });
   }
+
+  /* Brand logo destinations (supplied/verified list). Unresolved brands stay unlinked. */
+  var MX_LOGO = {
+    'Calo': 'https://www.instagram.com/calo.ksa/',
+    'Iaspis Liege': 'https://www.instagram.com/laspisliege/',
+    'Moftaahk': 'https://www.facebook.com/Moftaahk',
+    'Al Qasr Group': 'https://www.instagram.com/alqasrestate/',
+    'ELIDEX': 'https://www.instagram.com/elidexuae/',
+    'Super Car Care': 'https://www.instagram.com/supercarcare.sa/',
+    'German Gateway': 'https://www.facebook.com/GermanGatewayCairo'
+  };
+  function brandLinks() {
+    [].slice.call(document.querySelectorAll('#work .case .case-top img')).forEach(function (img) {
+      if (img.parentNode && img.parentNode.className === 'mx-logo') return;
+      var url = MX_LOGO[img.getAttribute('alt') || ''];
+      if (!url) return;
+      var a = document.createElement('a');
+      a.className = 'mx-logo';
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', (img.getAttribute('alt') || 'Brand') + ' - main page');
+      a.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;text-decoration:none;';
+      img.parentNode.insertBefore(a, img);
+      a.appendChild(img);
+    });
+  }
+  window.__mxBrands = brandLinks;
   window.__mxSync = syncGrid;
   function storyEntry() {
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (c) {
@@ -1096,6 +1124,7 @@
     markSpace();
     storyEntry();
     syncGrid();
+    brandLinks();
     storyBlocks();
     measureIntro();
     kickIntro();
