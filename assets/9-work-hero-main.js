@@ -383,6 +383,7 @@
 
     /* ---- 4. one post grid for every card: even rows, one tile size ---- */
     '.topbar.intro-clear{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important}',
+    '#name .name-page-in.ride{z-index:60!important}',
     '#name .name-orange, #name .name-orange img{border-radius:50%!important}',
     '#name .name-orange{overflow:hidden!important}',
     '#name .name-orange img{object-fit:cover!important;object-position:50% 35%!important;width:100%!important;height:100%!important}',
@@ -790,6 +791,8 @@
     }
     var bar = document.querySelector('.topbar');
     if (bar) bar.classList.toggle('intro-clear', sy < 520);
+    var pin = document.querySelector('#name .name-page-in');
+    if (pin) pin.classList.toggle('ride', sy < 640);
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.80);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
@@ -840,7 +843,8 @@
 
   /* number blocks: the case's own figures as blocks, never as sentences */
   var NB = {
-    2: [['EGP 70K', 'Starting monthly sales'], ['+400%', 'First-month growth'], ['EGP 1M+', 'Monthly sales, month 3']]
+    2: [['EGP 70K', 'Starting monthly sales'], ['+400%', 'First-month growth'], ['EGP 1M+', 'Monthly sales, month 3']],
+    5: [['1,237', 'Instagram followers']]
   };
   function numBlocks() {
     [].slice.call(document.querySelectorAll('#work .case')).forEach(function (card, i) {
