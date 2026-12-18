@@ -863,6 +863,13 @@
         b.appendChild(k); b.appendChild(l);
         strip.appendChild(b);
       });
+      /* the block inherits the card's own ink, so it reads on light cards too */
+      var inkEl = card.querySelector('.case-title, h3, h2');
+      var ink = inkEl ? getComputedStyle(inkEl).color : '';
+      if (ink) {
+        [].slice.call(strip.querySelectorAll('.nb-k')).forEach(function (k) { k.style.setProperty('color', ink, 'important'); });
+        [].slice.call(strip.querySelectorAll('.nb-l')).forEach(function (l) { l.style.setProperty('color', ink, 'important'); l.style.opacity = '0.72'; });
+      }
       var th = inner.querySelector('.case-thesis');
       var box = inner.querySelector('.case-samples');
       if (th && th.parentNode) th.parentNode.insertBefore(strip, th.nextSibling);
