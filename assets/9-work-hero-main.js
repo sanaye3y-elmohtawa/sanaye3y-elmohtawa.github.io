@@ -386,7 +386,7 @@
     '#name.ride{z-index:60!important;pointer-events:none!important}',
     '#name.ride .open-lockup,#name.ride .name-orange{pointer-events:auto}',
     '.topbar .brand-en{display:none!important}',
-    '.topbar .brand{opacity:0!important;pointer-events:none!important}',
+    '.topbar .brand{pointer-events:auto!important}',
     '#work .case .nb .nb-k{color:inherit!important}',
     '#name .name-orange, #name .name-orange img{border-radius:50%!important}',
     '#name h1 > span + span{margin-inline-start:0.055em}',
