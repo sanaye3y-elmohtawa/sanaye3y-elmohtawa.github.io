@@ -6,6 +6,9 @@
     + '#work .case .case-samples > figure > img{display:block;width:100%;height:100%;object-fit:cover;}'
     + '#work .case .case-samples > figure > a.mx-link{position:absolute;inset:0;z-index:3;background:transparent!important;}'
     + '#work .case .ias-grids{display:none!important;}'
+    + '#work .cm-overlay h4{margin-top:23px!important;}'
+    + '#work .cm-overlay h4:first-of-type{margin-top:0!important;}'
+    + '#work .cm-overlay > * + h4{margin-top:34px!important;}'
     + '@media (max-width:860px){#work .case .case-samples{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}}';
   function put() {
     var old = document.getElementById('mx-grid-css');
