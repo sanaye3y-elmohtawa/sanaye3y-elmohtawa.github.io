@@ -1,17 +1,16 @@
 
 (function () {
   var css = ''
-    + '#work .case .case-samples{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}'
-    + '#work .case .case-samples > figure{position:relative!important;margin:0!important;overflow:hidden;}'
-    + '#work .case .case-samples > figure > img{display:block;width:100%;height:100%;object-fit:cover;}'
+    + '#work .case .case-samples{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;height:225px!important;overflow-x:auto!important;overflow-y:hidden!important;align-items:flex-start!important;padding-bottom:4px;scroll-snap-type:x proximity;}'
+    + '#work .case .case-samples > figure{flex:0 0 auto!important;height:225px!important;width:auto!important;margin:0!important;position:relative!important;overflow:hidden;border-radius:4px;scroll-snap-align:start;}'
+    + '#work .case .case-samples > figure > img{display:block!important;height:100%!important;width:auto!important;object-fit:cover;}'
     + '#work .case .case-samples > figure > a.mx-link{position:absolute;inset:0;z-index:3;background:transparent!important;}'
     + '#work .case .ias-grids{display:none!important;}'
+    + '#work .case .cm-btn-top{display:none!important;}'
     + '#work .case.mx-flow{height:auto!important;}'
     + '#work .case.mx-flow .case-pin{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;align-items:flex-start!important;}'
-    + '.cm-overlay h4{margin-top:23px!important;}'
-    + '.cm-overlay > :first-child h4:first-child{margin-top:0!important;}'
-    + '#work .cm-overlay > * + h4{margin-top:34px!important;}'
-    + '@media (max-width:860px){#work .case .case-samples{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}}';
+    + '@media (max-width:860px){#work .case .case-samples{height:180px!important;gap:10px!important;}'
+    + '#work .case .case-samples > figure{height:180px!important;}}';
   function put() {
     var old = document.getElementById('mx-grid-css');
     if (old) old.parentNode.removeChild(old);
