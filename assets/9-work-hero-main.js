@@ -386,6 +386,7 @@
     '#name.ride{z-index:60!important;pointer-events:none!important}',
     '#name.ride .open-lockup,#name.ride .name-orange{pointer-events:auto}',
     '.topbar .brand-en{display:none!important}',
+    '.topbar .brand{opacity:0!important;pointer-events:none!important}',
     '#work .case .nb .nb-k{color:inherit!important}',
     '#name .name-orange, #name .name-orange img{border-radius:50%!important}',
     '#name h1 > span + span{margin-inline-start:0.055em}',
@@ -716,7 +717,8 @@
     var lw = lr.width, lh = lr.height;
     var lcx = lr.left - pr.left + lw / 2;
     var lcy = lr.top - pr.top + lh / 2;
-    var s1 = br && br.width ? Math.min(0.5, Math.max(0.12, br.width / lw)) : (vw < 860 ? 0.34 : 0.42);
+    /* the mark shrinks to the header mark's own width, so it lands as the same mark */
+    var s1 = Math.min(0.5, Math.max(0.12, (vw < 860 ? 92 : 132) / Math.max(1, lw)));
     var tcx = br ? (br.left - pr.left + br.width / 2) : (pr.width - 30 - (lw * s1) / 2);
     var tcy = br ? (br.top - pr.top + br.height / 2) : 92;
     geo = {
@@ -772,8 +774,7 @@
         op.style.setProperty('transform', 'translate3d(' + (-geo.dx * e).toFixed(2) + 'px,' + (-geo.dy * e).toFixed(2) + 'px,0)', 'important');
       }
       /* hand over to the real corner badge as the name lands on it */
-      var mob0 = window.innerWidth <= 860;
-      var fo = mob0 ? (1 - Math.max(0, Math.min(1, sy / 170))) : (1 - Math.max(0, Math.min(1, (e - 0.55) / 0.25)));
+      var fo = 1;
       var pfo = 1 - Math.max(0, Math.min(1, sy / 120));
       own.style.setProperty('opacity', '1', 'important');
       [].slice.call(own.querySelectorAll('h1')).forEach(function (el) {
@@ -802,11 +803,11 @@
       name.style.setProperty('box-shadow', 'none', 'important');
     }
     var bar = document.querySelector('.topbar');
-    if (bar) bar.classList.toggle('intro-clear', sy < 520);
+    if (bar) bar.classList.toggle('intro-clear', sy < 260);
     var nm = document.getElementById('name');
     if (nm) nm.classList.add('ride');
     var brand = document.querySelector('.topbar .brand');
-    if (brand) brand.classList.toggle('on', e > 0.80);
+    if (brand) brand.classList.toggle('on', e > 0.55);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
     /* phase 2: the circle appears top-left only after the name has landed top-right */
     var po = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
