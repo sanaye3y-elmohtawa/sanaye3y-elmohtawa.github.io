@@ -2,8 +2,8 @@
 (function () {
   var css = ''
     + '#work .case .case-samples{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}'
-    + '#work .case .ias-grids{display:block!important;}'
-    + '#work .case .ias-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin:0 0 14px!important;}'
+    + '#work .case .ias-grids{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;}'
+    + '#work .case .ias-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}'
     + '#work .case .case-inner{padding-top:86px!important;}'
     + '@media (max-width:860px){#work .case .case-samples{grid-template-columns:repeat(2,minmax(0,1fr))!important;}'
     + '#work .case .ias-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}'
