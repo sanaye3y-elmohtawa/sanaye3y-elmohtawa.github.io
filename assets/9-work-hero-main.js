@@ -816,17 +816,18 @@
       ksize *= kf2; kxpos *= kf2;
       kxpos = Math.max(10, Math.min(kxpos, vw2 - ksize - 10));
       kypos = Math.max(4, Math.min(kypos, window.innerHeight - ksize - 8));
-      fig.style.setProperty('z-index', '60', 'important');
     } else {
       kxpos = kxpos * (vw2 / 1600);
     }
+    /* the flying circle rides above the sticky header while it arrives, as on the reference */
+    fig.style.setProperty('z-index', '60', 'important');
     fig.style.setProperty('width', ksize.toFixed(1) + 'px', 'important');
     fig.style.setProperty('height', ksize.toFixed(1) + 'px', 'important');
     fig.style.setProperty('left', kxpos.toFixed(1) + 'px', 'important');
     fig.style.setProperty('top', kypos.toFixed(1) + 'px', 'important');
     fig.style.setProperty('transform', 'none', 'important');
     poe = (sy < 60) ? Math.max(0, sy / 60) : 1;
-    if (window.innerWidth <= 860) poe = poe * (1 - Math.max(0, Math.min(1, (sy - 520) / 120)));
+    poe = poe * (1 - Math.max(0, Math.min(1, (sy - 520) / 120)));
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
     window.__introP = q;
