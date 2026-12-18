@@ -24,6 +24,13 @@
       html.mx-scrolled #name .open-titles,
       html.mx-scrolled #name .open-market,
       html.mx-scrolled #name .lk-cap { visibility: hidden !important; }
+      /* phones: the settled header line clears the browser's top bar so the whole portrait shows */
+      @media (max-width: 860px) {
+        html.mx-scrolled #name #lk2 { top: var(--mx-head-pad, 14px) !important; }
+        /* the 06 portrait shows whole at the column's width, with no crop */
+        #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
+        #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
+      }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
@@ -55,12 +62,16 @@
           var h1 = document.querySelector('#lk2 h1');
           if (!fig || !h1) return;
           var busy = false;
+          function phone() { return window.innerWidth <= 860 && window.pageYOffset > 6; }
           function align() {
             if (busy) return;
             var h = h1.getBoundingClientRect();
             var f = fig.getBoundingClientRect();
             if (f.height > 60) return; /* still flying in */
             var target = (h.top + h.height / 2) - f.height / 2;
+            /* the circle never rides above the header line: its top stays half the settled circle down */
+            var minTop = (h.top + h.height / 2) - 21;
+            if (phone() && target < minTop) target = minTop;
             if (Math.abs((parseFloat(fig.style.top) || 0) - target) < 0.4) return;
             busy = true;
             fig.style.setProperty('top', target.toFixed(1) + 'px', 'important');
@@ -69,6 +80,30 @@
           new MutationObserver(align).observe(fig, { attributes: true, attributeFilter: ['style'] });
           setInterval(align, 250);
           align();
+          /* the header line clears the browser's top bar, and the notch when the browser reports one */
+          var pad = function () {
+            var sat = 0;
+            try {
+              var probe = document.createElement('i');
+              probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+              document.body.appendChild(probe);
+              sat = Math.round(probe.getBoundingClientRect().height) || 0;
+              probe.parentNode.removeChild(probe);
+            } catch (e) {}
+            document.documentElement.style.setProperty('--mx-head-pad', (14 + sat) + 'px');
+          };
+          pad();
+          window.addEventListener('resize', pad, { passive: true });
+          var keepInside = function () {
+            if (window.innerWidth > 860 || window.pageYOffset <= 6) return;
+            var f = fig.getBoundingClientRect();
+            if (f.height > 95) return;
+            var hh = h1.getBoundingClientRect();
+            var min = (hh.top + hh.height / 2) - 21;
+            if (f.top < min - 0.5) fig.style.setProperty('top', min.toFixed(1) + 'px', 'important');
+          };
+          window.addEventListener('scroll', keepInside, { passive: true });
+          setInterval(keepInside, 100);
           var caps = function () {
             document.documentElement.classList.toggle('mx-scrolled', window.pageYOffset > 6);
           };
