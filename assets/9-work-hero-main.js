@@ -7,6 +7,7 @@
     + '#work .case .case-samples > figure > a.mx-link{position:absolute;inset:0;z-index:3;background:transparent!important;}'
     + '#work .case .ias-grids{display:none!important;}'
     + '#work .case .cm-btn-top{display:none!important;}'
+    + '#work .case .case-pin{box-sizing:border-box!important;height:100vh!important;max-height:100vh!important;padding-top:6vh!important;padding-bottom:6vh!important;overflow:visible!important;align-items:center!important;}'
     + '#work .case.mx-flow{height:auto!important;}'
     + '#work .case.mx-flow .case-pin{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;align-items:flex-start!important;}'
     + '@media (max-width:860px){#work .case .case-samples{height:180px!important;gap:10px!important;}'
@@ -1064,18 +1065,9 @@
   window.__mxPins = releasePins;
   window.__mxSync = syncGrid;
   function storyEntry() {
-    [].slice.call(document.querySelectorAll('#work .case')).forEach(function (c) {
-      var inner = c.querySelector('.case-inner'); if (!inner) return;
-      if (inner.querySelector('.cm-btn-top')) return;
-      var b = inner.querySelector('.cm-btn'); if (!b) return;
-      var anchor = inner.querySelector('.case-thesis') || inner.querySelector('.case-name');
-      if (!anchor) return;
-      var t = b.cloneNode(true);
-      t.classList.add('cm-btn-top');
-      t.removeAttribute('id');
-      t.setAttribute('style', 'position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:18px 0 6px!important;display:inline-flex!important;z-index:30!important;');
-      t.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); b.click(); });
-      anchor.parentNode.insertBefore(t, anchor.nextSibling);
+    /* The card now fits the viewport, so the original CTA at the foot of the card is reachable; drop the cloned one. */
+    [].slice.call(document.querySelectorAll('#work .case .cm-btn-top')).forEach(function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
     });
   }
 
