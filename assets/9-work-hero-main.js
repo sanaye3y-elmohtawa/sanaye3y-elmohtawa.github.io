@@ -2,7 +2,7 @@
 (function () {
   var css = ''
     + '#work .case .case-samples{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;height:225px!important;overflow-x:auto!important;overflow-y:hidden!important;align-items:flex-start!important;padding-bottom:4px;scroll-snap-type:x proximity;}'
-    + '#work .case .case-samples > figure{flex:0 0 auto!important;height:225px!important;margin:0!important;position:relative!important;overflow:hidden;border-radius:4px;scroll-snap-align:start;}'
+    + '#work .case .case-samples > figure{flex:0 0 auto!important;height:225px!important;min-width:96px;margin:0!important;position:relative!important;overflow:hidden;border-radius:4px;scroll-snap-align:start;}'
     + '#work .case .case-samples > figure > img{display:block!important;height:100%!important;width:100%!important;object-fit:cover;}'
     + '#work .case .case-samples > figure > a.mx-link{position:absolute;inset:0;z-index:3;background:transparent!important;}'
     + '#work .case .ias-grids{display:none!important;}'
@@ -1071,13 +1071,17 @@
       [].slice.call(row.children).forEach(function (fig) {
         var img = fig.querySelector('img');
         if (!img) return;
+        if (img.getAttribute('loading') === 'lazy') img.setAttribute('loading', 'eager');
         function apply() {
           if (!img.naturalWidth || !img.naturalHeight) return;
           var w = Math.round(H * img.naturalWidth / img.naturalHeight);
           fig.style.setProperty('width', w + 'px', 'important');
         }
         apply();
-        if (!img.complete || !img.naturalWidth) img.addEventListener('load', apply, { once: true });
+        if (!img.complete || !img.naturalWidth) {
+          img.addEventListener('load', apply);
+          img.addEventListener('error', function () { fig.style.setProperty('width', '110px', 'important'); });
+        }
       });
     });
   }
@@ -1210,7 +1214,7 @@ var MX_NUM = {
     storyNumbers();
     storyBlocks();
     releasePins();
-    sizeTiles();
+    sizeTiles(); [700,1600,3000,5000].forEach(function(t){setTimeout(sizeTiles,t);});
     storyNumbers();
     setTimeout(storyNumbers, 600); setTimeout(storyNumbers, 1200); setTimeout(storyNumbers, 1900);
     measureIntro();
