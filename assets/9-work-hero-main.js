@@ -763,7 +763,7 @@
       if (op && geo.fp) op.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
       /* hand over to the real corner badge as the name lands on it */
       var mob0 = window.innerWidth <= 860;
-      var fo = mob0 ? (1 - Math.max(0, Math.min(1, sy / 170))) : (1 - Math.max(0, Math.min(1, (e - 0.78) / 0.22)));
+      var fo = mob0 ? (1 - Math.max(0, Math.min(1, sy / 170))) : (1 - Math.max(0, Math.min(1, (e - 0.55) / 0.25)));
       own.style.setProperty('opacity', '1', 'important');
       [].slice.call(own.querySelectorAll('h1,p')).forEach(function (el) {
         el.style.setProperty('opacity', fo.toFixed(3), 'important');
@@ -778,16 +778,17 @@
     var isMob = window.innerWidth <= 860;
     var bgF = e;
     if (isMob) { var pm = Math.max(0, Math.min(1, (sy - 380) / 200)); bgF = pm * pm * (3 - 2 * pm); }
+    else { var pmd = Math.max(0, Math.min(1, (sy - 380) / 200)); bgF = pmd * pmd * (3 - 2 * pmd); }
     name.style.setProperty('background', 'rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - bgF).toFixed(3) + ')', 'important');
     /* on phones the intro panel is shorter than the viewport, so a soft halo in the same colour
        keeps the whole frame cream while the intro is still opaque (no cut-off strip of the hero) */
-    if (isMob && (1 - bgF) > 0.02) {
+    if ((1 - bgF) > 0.02) {
       name.style.setProperty('box-shadow', '0 0 0 100vmax rgba(' + bgc[0] + ',' + bgc[1] + ',' + bgc[2] + ',' + (1 - bgF).toFixed(3) + ')', 'important');
     } else {
       name.style.setProperty('box-shadow', 'none', 'important');
     }
     var brand = document.querySelector('.topbar .brand');
-    if (brand) brand.classList.toggle('on', e > 0.9);
+    if (brand) brand.classList.toggle('on', e > 0.80);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
     /* phase 2: the circle appears top-left only after the name has landed top-right */
     var po = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
