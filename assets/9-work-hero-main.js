@@ -765,7 +765,7 @@
     }
     if (own) {
       var kk = 1 - (1 - geo.s1) * e;
-      var corr = (geo.vw < 860 ? 44 : 53);
+      var corr = (geo.vw < 860 ? 72 : 53);
       own.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e + sy + corr * e).toFixed(2) + 'px,0)', 'important');
       var oh = own.querySelector('h1');
       var op = own.querySelector('p');
