@@ -1115,6 +1115,16 @@ var MX_NUM = {
       if (o.querySelector('.mx-nb')) return;
       var txt = o.innerText || '';
       var key = (txt.match(/\b(0[1-9])\b/) || [])[1];
+      if (!key) {
+        var allCards = [].slice.call(document.querySelectorAll('#work .case'));
+        var headEl = o.querySelector('h1,h2,h3,h4');
+        var headTxt = headEl ? (headEl.innerText || '') : '';
+        for (var ci = 0; ci < allCards.length; ci++) {
+          var nmEl = allCards[ci].querySelector('.case-name');
+          var nmTxt = nmEl ? (nmEl.innerText || '').split('\n')[0].trim() : '';
+          if (nmTxt && headTxt && headTxt.toLowerCase().indexOf(nmTxt.toLowerCase().slice(0, 8)) > -1) { key = ('0' + (ci + 1)).slice(-2); break; }
+        }
+      }
       var rows = key && MX_NUM[key];
       if (!rows) return;
       var hs = [].slice.call(o.querySelectorAll('h4')).filter(function (h) { return /result/i.test(h.textContent || ''); });
