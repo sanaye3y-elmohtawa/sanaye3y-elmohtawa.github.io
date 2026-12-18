@@ -16,6 +16,10 @@
     <style>
       html, body { margin: 0; padding: 0; background: #f4efec; overflow-x: clip; }
       body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif; }
+      /* header line: the mark and the portrait share one centre (measured on the education site) */
+      #name #lk2 { margin-top: 3.5px !important; }
+      #name .name-orange { scale: .857 !important; transform-origin: 0 0 !important; }
+      @media (max-width: 860px) { #work .case .case-inner { transform: none !important; } }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
@@ -39,5 +43,33 @@
     </script>
     <script defer src="./motion.js"></script>
     <script defer src="./assets/9-work-hero-main.js?v=n100"></script>
+    <script>
+      /* keep the settled portrait on the mark's line: same centre at every width */
+      (function () {
+        function fix() {
+          var fig = document.querySelector('#name .name-orange');
+          var h1 = document.querySelector('#lk2 h1');
+          if (!fig || !h1) return;
+          var busy = false;
+          function align() {
+            if (busy) return;
+            var h = h1.getBoundingClientRect();
+            var f = fig.getBoundingClientRect();
+            if (f.height > 60) return; /* still flying in */
+            var target = (h.top + h.height / 2) - f.height / 2;
+            if (Math.abs((parseFloat(fig.style.top) || 0) - target) < 0.4) return;
+            busy = true;
+            fig.style.setProperty('top', target.toFixed(1) + 'px', 'important');
+            busy = false;
+          }
+          new MutationObserver(align).observe(fig, { attributes: true, attributeFilter: ['style'] });
+          setInterval(align, 250);
+          align();
+        }
+        var t = setInterval(function () {
+          if (document.querySelector('#name .name-orange') && document.querySelector('#lk2 h1')) { clearInterval(t); fix(); }
+        }, 200);
+      })();
+    </script>
   </body>
 </html>
