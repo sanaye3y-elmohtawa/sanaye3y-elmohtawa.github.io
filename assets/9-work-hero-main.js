@@ -384,6 +384,7 @@
     /* ---- 4. one post grid for every card: even rows, one tile size ---- */
     '.topbar.intro-clear{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important}',
     '#name.ride{z-index:60!important}',
+    '#work .case .nb .nb-k{color:inherit!important}',
     '#name .name-orange, #name .name-orange img{border-radius:50%!important}',
     '#name .name-orange{overflow:hidden!important}',
     '#name .name-orange img{object-fit:cover!important;object-position:50% 35%!important;width:100%!important;height:100%!important}',
