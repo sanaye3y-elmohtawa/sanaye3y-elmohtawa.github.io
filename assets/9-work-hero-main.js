@@ -384,7 +384,7 @@
     /* ---- 4. one post grid for every card: even rows, one tile size ---- */
     '#name .name-orange, #name .name-orange img{border-radius:50%!important}',
     '#name .name-orange{overflow:hidden!important}',
-    '#name .name-orange img{object-fit:cover!important;width:100%!important;height:100%!important}',
+    '#name .name-orange img{object-fit:cover!important;object-position:50% 35%!important;width:100%!important;height:100%!important}',
     '#work .case-samples{',
     '  display:flex!important;flex-wrap:wrap!important;overflow:visible!important;',
     '  justify-content:center!important;align-items:flex-start!important;',
@@ -638,8 +638,8 @@
       var f = document.createElement('figure');
       f.className = 'name-orange';
       var im = document.createElement('img');
-      var src = document.querySelector('#top .open-photo img');
-      im.src = src ? src.getAttribute('src') : '/assets/me-chess-D_fOcoEw.jpg';
+      /* the moving circle carries the orange-background portrait, same asset as the education site */
+      im.src = '/assets/mustafa-portrait-orange.jpg';
       im.alt = 'Mustafa Mahmoud';
       f.appendChild(im);
       pin.appendChild(f);
