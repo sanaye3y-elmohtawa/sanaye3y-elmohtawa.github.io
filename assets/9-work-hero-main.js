@@ -765,7 +765,8 @@
     }
     if (own) {
       var kk = 1 - (1 - geo.s1) * e;
-      own.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e + sy).toFixed(2) + 'px,0)', 'important');
+      var corr = (geo.vw < 860 ? 44 : 53);
+      own.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e + sy + corr * e).toFixed(2) + 'px,0)', 'important');
       var oh = own.querySelector('h1');
       var op = own.querySelector('p');
       if (oh && geo.fs) oh.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
