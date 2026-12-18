@@ -2,8 +2,8 @@
 (function () {
   var css = ''
     + '#work .case .case-samples{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;height:225px!important;overflow-x:auto!important;overflow-y:hidden!important;align-items:flex-start!important;padding-bottom:4px;scroll-snap-type:x proximity;}'
-    + '#work .case .case-samples > figure{flex:0 0 auto!important;height:225px!important;width:auto!important;margin:0!important;position:relative!important;overflow:hidden;border-radius:4px;scroll-snap-align:start;}'
-    + '#work .case .case-samples > figure > img{display:block!important;height:100%!important;width:auto!important;object-fit:cover;}'
+    + '#work .case .case-samples > figure{flex:0 0 auto!important;height:225px!important;margin:0!important;position:relative!important;overflow:hidden;border-radius:4px;scroll-snap-align:start;}'
+    + '#work .case .case-samples > figure > img{display:block!important;height:100%!important;width:100%!important;object-fit:cover;}'
     + '#work .case .case-samples > figure > a.mx-link{position:absolute;inset:0;z-index:3;background:transparent!important;}'
     + '#work .case .ias-grids{display:none!important;}'
     + '#work .case .cm-btn-top{display:none!important;}'
@@ -23,7 +23,7 @@
   put();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put);
   window.addEventListener('load', put);
-  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(function () { if (window.__mxSync) window.__mxSync(); if (window.__mxBrands) window.__mxBrands(); if (window.__mxPins) window.__mxPins(); }, t); });
+  [300, 900, 1800, 3000].forEach(function (t) { setTimeout(function () { if (window.__mxSync) window.__mxSync(); if (window.__mxBrands) window.__mxBrands(); if (window.__mxPins) window.__mxPins(); if (window.__mxTiles) window.__mxTiles(); }, t); });
 })();
 
 /* Work intro: full-viewport hero section (photo left, big display type right),
@@ -1063,6 +1063,25 @@
     });
   }
   window.__mxPins = releasePins;
+
+  /* Give each post tile the width its image's aspect ratio needs at the row height. */
+  function sizeTiles() {
+    [].slice.call(document.querySelectorAll('#work .case .case-samples')).forEach(function (row) {
+      var H = row.clientHeight || 225;
+      [].slice.call(row.children).forEach(function (fig) {
+        var img = fig.querySelector('img');
+        if (!img) return;
+        function apply() {
+          if (!img.naturalWidth || !img.naturalHeight) return;
+          var w = Math.round(H * img.naturalWidth / img.naturalHeight);
+          fig.style.setProperty('width', w + 'px', 'important');
+        }
+        apply();
+        if (!img.complete || !img.naturalWidth) img.addEventListener('load', apply, { once: true });
+      });
+    });
+  }
+  window.__mxTiles = sizeTiles;
   window.__mxSync = syncGrid;
   function storyEntry() {
     /* The card now fits the viewport, so the original CTA at the foot of the card is reachable; drop the cloned one. */
@@ -1191,6 +1210,7 @@ var MX_NUM = {
     storyNumbers();
     storyBlocks();
     releasePins();
+    sizeTiles();
     storyNumbers();
     setTimeout(storyNumbers, 600); setTimeout(storyNumbers, 1200); setTimeout(storyNumbers, 1900);
     measureIntro();
