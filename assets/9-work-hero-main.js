@@ -719,7 +719,7 @@
     var lcx = lr.left - pr.left + lw / 2;
     var lcy = lr.top - pr.top + lh / 2;
     /* the mark shrinks to the header mark's own width, so it lands as the same mark */
-    var s1 = Math.min(0.5, Math.max(0.12, (vw < 860 ? 92 : 132) / Math.max(1, lw)));
+    var s1 = Math.min(0.5, Math.max(0.06, (vw < 860 ? 15 : 24) / Math.max(1, (lh1 ? parseFloat(getComputedStyle(lh1).fontSize) || 176 : 176))));
     var tcx = br ? (br.left - pr.left + br.width / 2) : (pr.width - 30 - (lw * s1) / 2);
     var tcy = br ? (br.top - pr.top + br.height / 2) : 92;
     geo = {
@@ -765,7 +765,7 @@
     }
     if (own) {
       var kk = 1 - (1 - geo.s1) * e;
-      own.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e).toFixed(2) + 'px,0)', 'important');
+      own.style.setProperty('transform', 'translate3d(' + (geo.dx * e).toFixed(2) + 'px,' + (geo.dy * e + sy).toFixed(2) + 'px,0)', 'important');
       var oh = own.querySelector('h1');
       var op = own.querySelector('p');
       if (oh && geo.fs) oh.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
