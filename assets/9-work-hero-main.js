@@ -383,9 +383,12 @@
 
     /* ---- 4. one post grid for every card: even rows, one tile size ---- */
     '.topbar.intro-clear{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important}',
-    '#name.ride{z-index:60!important}',
+    '#name.ride{z-index:60!important;pointer-events:none!important}',
+    '#name.ride .open-lockup,#name.ride .name-orange{pointer-events:auto}',
+    '.topbar .brand-en{display:none!important}',
     '#work .case .nb .nb-k{color:inherit!important}',
     '#name .name-orange, #name .name-orange img{border-radius:50%!important}',
+    '#name h1 > span + span{margin-inline-start:0.055em}',
     '#name .name-orange{overflow:hidden!important}',
     '#name .name-orange img{object-fit:cover!important;object-position:50% 35%!important;width:100%!important;height:100%!important}',
     '#work .case-samples{',
@@ -763,13 +766,21 @@
       var oh = own.querySelector('h1');
       var op = own.querySelector('p');
       if (oh && geo.fs) oh.style.setProperty('font-size', (geo.fs * kk).toFixed(2) + 'px', 'important');
-      if (op && geo.fp) op.style.setProperty('font-size', (geo.fp * kk).toFixed(2) + 'px', 'important');
+      /* the English name never shrinks or travels with the Arabic mark */
+      if (op) {
+        if (geo.fp) op.style.setProperty('font-size', geo.fp.toFixed(2) + 'px', 'important');
+        op.style.setProperty('transform', 'translate3d(' + (-geo.dx * e).toFixed(2) + 'px,' + (-geo.dy * e).toFixed(2) + 'px,0)', 'important');
+      }
       /* hand over to the real corner badge as the name lands on it */
       var mob0 = window.innerWidth <= 860;
       var fo = mob0 ? (1 - Math.max(0, Math.min(1, sy / 170))) : (1 - Math.max(0, Math.min(1, (e - 0.55) / 0.25)));
+      var pfo = 1 - Math.max(0, Math.min(1, sy / 120));
       own.style.setProperty('opacity', '1', 'important');
-      [].slice.call(own.querySelectorAll('h1,p')).forEach(function (el) {
+      [].slice.call(own.querySelectorAll('h1')).forEach(function (el) {
         el.style.setProperty('opacity', fo.toFixed(3), 'important');
+      });
+      [].slice.call(own.querySelectorAll('p')).forEach(function (el) {
+        el.style.setProperty('opacity', pfo.toFixed(3), 'important');
       });
       var capFade = 1 - Math.max(0, Math.min(1, (sy - 130) / 60));
       [].slice.call(own.querySelectorAll('.lk-cap')).forEach(function (c) {
@@ -793,7 +804,7 @@
     var bar = document.querySelector('.topbar');
     if (bar) bar.classList.toggle('intro-clear', sy < 520);
     var nm = document.getElementById('name');
-    if (nm) nm.classList.toggle('ride', sy < 640);
+    if (nm) nm.classList.add('ride');
     var brand = document.querySelector('.topbar .brand');
     if (brand) brand.classList.toggle('on', e > 0.80);
     var kt = Math.min(1, geo.cornerW / Math.max(1, geo.fw));
@@ -834,7 +845,7 @@
     fig.style.setProperty('top', kypos.toFixed(1) + 'px', 'important');
     fig.style.setProperty('transform', 'none', 'important');
     poe = (sy < 60) ? Math.max(0, sy / 60) : 1;
-    poe = poe * (1 - Math.max(0, Math.min(1, (sy - 520) / 120)));
+    /* the orange portrait stays fixed at top left as the site logo (no fade after arrival) */
     fig.style.setProperty('opacity', poe.toFixed(3), 'important');
     var q = p;
     window.__introP = q;
@@ -939,6 +950,17 @@
     });
   }
 
+  /* the Arabic wordmark must read «صنايعي المحتوى»: a real break after «صنايعي» */
+  function markSpace() {
+    [].slice.call(document.querySelectorAll('#name h1')).forEach(function (h) {
+      var sp = h.querySelectorAll('span');
+      if (sp.length < 2) return;
+      var between = '', n = sp[0].nextSibling;
+      while (n && n !== sp[1]) { between += n.textContent || ''; n = n.nextSibling; }
+      if (!/\s/.test(between)) h.insertBefore(document.createTextNode(' '), sp[1]);
+    });
+  }
+
   function apply() {
     css();
     swapPhotos();
@@ -949,6 +971,7 @@
     footerWord();
     gridCases();
     numBlocks();
+    markSpace();
     measureIntro();
     kickIntro();
   }
