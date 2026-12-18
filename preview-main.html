@@ -32,6 +32,8 @@
         #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
         #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
       }
+      /* the stacked cards are placed by sticky alone: no per-frame transforms a fast scroll can leave half-way */
+      #work .case .case-pin { transform: none !important; opacity: 1 !important; }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
