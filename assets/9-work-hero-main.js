@@ -1166,6 +1166,7 @@ var MX_NUM = {
       if (!t || !t.closest) return;
       if (!t.closest('.cm-btn, .cm-btn-top')) return;
       setTimeout(storyBlocks, 500); setTimeout(storyBlocks, 1100); setTimeout(storyBlocks, 1800);
+      setTimeout(storyNumbers, 600); setTimeout(storyNumbers, 1200); setTimeout(storyNumbers, 1900);
     }, true);
   }
 
