@@ -31,16 +31,27 @@
         #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
         #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
       }
-      /* one card on screen at a time: no stack, no covering */
+      /* the production card system, copied: the card pins, the next climbs over it */
       #work, #work .case.case.case { overflow: visible !important; }
-      #work .case.case.case { height: auto !important; min-height: 100svh !important; }
+      #work .case.case.case { height: calc(220 * var(--vh)) !important; min-height: calc(220 * var(--vh)) !important; }
       #work .case .case-pin.case-pin.case-pin {
-        position: static !important; height: auto !important; max-height: none !important;
-        overflow: visible !important; transform: none !important; opacity: 1 !important;
-        min-height: 100svh !important; display: flex !important; align-items: center !important;
+        position: sticky !important; top: 0 !important;
+        height: calc(100 * var(--vh)) !important; max-height: none !important;
+        padding: calc(10 * var(--vh)) 0 !important;
+        overflow: hidden !important;
+        transform: none !important; opacity: 1 !important;
+        background: #f7f4ef !important;
       }
+      @media (max-width: 860px) {
+        #work .case.case.case { height: calc(155 * var(--vh)) !important; min-height: calc(155 * var(--vh)) !important; }
+        #work .case .case-pin.case-pin.case-pin { padding: calc(8 * var(--vh)) 0 calc(3 * var(--vh)) !important; }
+      }
+      /* the production formula, driven by --p which the script sets from the live scroll */
       #work .case .case-inner.case-inner {
-        transform: none !important; opacity: 1 !important; clip-path: none !important; will-change: auto !important;
+        transform: translate3d(0, calc((1 - var(--p, 0)) * 70px), 0) scale(calc(.97 + var(--p, 0) * .03)) !important;
+        transform-origin: 0 50% !important;
+        opacity: clamp(.55, calc(var(--p, 0) * 4), 1) !important;
+        clip-path: none !important;
       }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
@@ -66,39 +77,46 @@
     <script defer src="./motion.js"></script>
     <script defer src="./assets/9-work-hero-main.js?v=n100"></script>
     <script>
-      /* one card hands over to the next: as the screen's middle passes from one card's centre to the
-         next, the first steps back and fades out while the second comes forward and fades in.
-         Everything is read from the live scroll each frame, so a jump lands correct at once. */
+      /* the site's script also writes a per-frame transform on the card body; the production look comes
+         from the CSS formula, so those inline writes are cleared as they appear */
+      (function () {
+        function strip(el) {
+          if (el.style.transform) el.style.removeProperty('transform');
+          if (el.style.opacity) el.style.removeProperty('opacity');
+        }
+        function arm() {
+          var bodies = [].slice.call(document.querySelectorAll('#work .case .case-inner'));
+          if (!bodies.length) return false;
+          bodies.forEach(function (el) {
+            if (el.__mxGuard) { strip(el); return; }
+            el.__mxGuard = new MutationObserver(function () { strip(el); });
+            el.__mxGuard.observe(el, { attributes: true, attributeFilter: ['style'] });
+            strip(el);
+          });
+          return true;
+        }
+        if (!arm()) { var t = setInterval(function () { if (arm()) clearInterval(t); }, 200); }
+        window.addEventListener('scroll', function () {
+          [].slice.call(document.querySelectorAll('#work .case .case-inner')).forEach(strip);
+        }, { passive: true });
+      })();
+    </script>
+    <script>
+      /* the production site's own card progress, read from the live scroll every frame:
+         p = how far the card has scrolled past the top, over the distance it can travel */
       (function () {
         var cards = [], tick = 0;
         function collect() { cards = [].slice.call(document.querySelectorAll('#work .case')); }
         function paint() {
           tick = 0;
           if (!cards.length) collect();
-          if (!cards.length) return;
-          var vc = (window.innerHeight || 800) / 2;
-          var c = [], i;
-          for (i = 0; i < cards.length; i++) {
-            var r = cards[i].getBoundingClientRect();
-            c.push(r.top + r.height / 2);
-          }
-          var a = 0, b = 0, t = 0;
-          if (vc <= c[0]) { a = 0; b = 0; t = 0; }
-          else if (vc >= c[c.length - 1]) { a = c.length - 1; b = a; t = 0; }
-          else {
-            for (i = 0; i < c.length - 1; i++) {
-              if (vc >= c[i] && vc < c[i + 1]) { a = i; b = i + 1; t = (vc - c[i]) / (c[i + 1] - c[i]); break; }
-            }
-          }
-          t = t < 0 ? 0 : (t > 1 ? 1 : t);
-          for (i = 0; i < cards.length; i++) {
-            var el = cards[i], o = 0, sc = 1;
-            if (i === a && a === b) { o = 1; sc = 1; }
-            else if (i === a) { o = 1 - t; sc = 1 - 0.06 * t; }
-            else if (i === b) { o = t; sc = 0.94 + 0.06 * t; }
-            el.style.setProperty('opacity', o.toFixed(3), 'important');
-            el.style.setProperty('transform', o > 0.001 ? 'scale(' + sc.toFixed(4) + ')' : 'none', 'important');
-            el.style.setProperty('transform-origin', '50% 50%', 'important');
+          var vh = window.innerHeight || 800;
+          for (var i = 0; i < cards.length; i++) {
+            var c = cards[i];
+            var span = c.offsetHeight - vh;
+            var p = span > 0 ? -c.getBoundingClientRect().top / span : 1;
+            p = p < 0 ? 0 : (p > 1 ? 1 : p);
+            c.style.setProperty('--p', p.toFixed(3));
           }
         }
         function kick() { if (!tick) tick = requestAnimationFrame(paint); }
@@ -107,8 +125,8 @@
         window.addEventListener('load', function () { collect(); kick(); });
         document.addEventListener('scrollend', kick);
         setInterval(kick, 150);
-        var t2 = setInterval(function () {
-          if (document.querySelector('#work .case')) { collect(); clearInterval(t2); kick(); }
+        var t = setInterval(function () {
+          if (document.querySelector('#work .case')) { collect(); clearInterval(t); kick(); }
         }, 200);
       })();
     </script>
