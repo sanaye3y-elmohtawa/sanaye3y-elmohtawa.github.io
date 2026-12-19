@@ -40,8 +40,9 @@
         z-index: 2 !important;
       }
       #work .case .case-pin.case-pin {
-        position: sticky !important; top: 0 !important;
-        height: calc(100 * var(--vh)) !important; max-height: none !important;
+        position: sticky !important; top: 76px !important;
+        height: auto !important; max-height: none !important;
+        min-height: calc(100svh - 116px) !important;
         display: flex !important; align-items: center !important;
         overflow: hidden !important;
         padding: calc(12 * var(--vh)) 0 !important;
@@ -58,8 +59,6 @@
       @media (max-width: 900px) {
         #work .case.case { height: calc(155 * var(--vh)) !important; }
         #work .case .case-pin.case-pin {
-          top: 76px !important; height: auto !important; max-height: none !important;
-          min-height: calc(100svh - 116px) !important;
           padding: calc(8 * var(--vh)) 6vw calc(3 * var(--vh)) !important;
         }
       }
