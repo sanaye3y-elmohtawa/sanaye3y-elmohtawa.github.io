@@ -36,12 +36,14 @@
       /* C: the portrait holds still in the middle of the section and the six skills arrive one at a time */
       .mxC-scroll { position: relative; height: calc(6 * 100vh); }
       .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-      .mxC-img { position: absolute; left: 50%; top: 50%; height: 82vh; width: auto; max-width: none;
-        transform: translate(-50%, -50%); opacity: .92;
-        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0, #000 16%, #000 80%, rgba(0,0,0,0) 100%);
-        mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0, #000 16%, #000 80%, rgba(0,0,0,0) 100%); }
+      .mxC-img { position: absolute; left: 50%; top: 50%; height: 84vh; width: auto; max-width: none;
+        transform: translate(-50%, -50%); opacity: .88;
+        -webkit-mask-image: radial-gradient(46% 48% at 50% 46%, #000 52%, rgba(0,0,0,0) 100%);
+        mask-image: radial-gradient(46% 48% at 50% 46%, #000 52%, rgba(0,0,0,0) 100%); }
       .mxC-veil { position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(58% 58% at 50% 48%, rgba(20,17,15,.42), rgba(20,17,15,.94) 76%); }
+        background:
+          radial-gradient(40% 30% at 50% 50%, rgba(20,17,15,.78), rgba(20,17,15,0) 100%),
+          radial-gradient(62% 62% at 50% 46%, rgba(20,17,15,.30), rgba(20,17,15,.96) 82%); }
       .mxC-p { position: absolute; left: 0; right: 0; top: 50%; padding: 0 8vw; text-align: center;
         pointer-events: none; opacity: 0; transform: translateY(calc(-50% + var(--sh, 0px)));
         will-change: opacity, transform; }
@@ -58,8 +60,12 @@
         transition: background .25s ease, transform .25s ease; }
       .mxC-dot.on { background: var(--mx-accent); transform: scale(1.5); }
       @media (max-width: 860px) {
-        .mxC-img { height: 58vh; }
-        .mxC-veil { background: radial-gradient(70% 52% at 50% 34%, rgba(20,17,15,.3), rgba(20,17,15,.96) 74%); }
+        .mxC-img { height: 60vh;
+          -webkit-mask-image: radial-gradient(62% 48% at 50% 40%, #000 54%, rgba(0,0,0,0) 100%);
+          mask-image: radial-gradient(62% 48% at 50% 40%, #000 54%, rgba(0,0,0,0) 100%); }
+        .mxC-veil { background:
+          radial-gradient(74% 34% at 50% 72%, rgba(20,17,15,.82), rgba(20,17,15,0) 100%),
+          radial-gradient(76% 52% at 50% 38%, rgba(20,17,15,.26), rgba(20,17,15,.97) 76%); }
         .mxC-p { top: auto; bottom: 14vh; padding: 0 7vw; transform: translateY(var(--sh, 0px)); }
         .mxC-p h3 { font-size: 36px; margin-bottom: 12px; }
         .mxC-p p { font-size: 15.5px; max-width: 30ch; }
