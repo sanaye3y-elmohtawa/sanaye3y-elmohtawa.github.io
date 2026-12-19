@@ -31,9 +31,24 @@
         #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
         #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
       }
-      /* the cards are placed by sticky alone; the motion rides on the card body, recomputed from the live scroll */
-      #work .case .case-pin { transform: none !important; opacity: 1 !important; }
-      #work .case .case-inner { transform-origin: 50% 0 !important; will-change: transform, opacity; }
+      /* the cards sit in the normal flow: no pin, no stacking, one reveal as each one comes up */
+      #work .case.case.case { height: auto !important; min-height: 0 !important; }
+      #work .case .case-pin.case-pin.case-pin {
+        position: static !important; height: auto !important; max-height: none !important;
+        overflow: visible !important; transform: none !important; opacity: 1 !important;
+        box-shadow: none !important;
+      }
+      #work .case .case-inner.case-inner {
+        transform: none !important; opacity: 1 !important; clip-path: none !important;
+      }
+      #work .case.case.case {
+        opacity: 0; transform: translateY(22px);
+        transition: opacity .7s ease, transform .7s ease;
+      }
+      #work .case.case.case.mx-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        #work .case.case.case { opacity: 1 !important; transform: none !important; transition: none !important; }
+      }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
@@ -58,43 +73,27 @@
     <script defer src="./motion.js"></script>
     <script defer src="./assets/9-work-hero-main.js?v=n100"></script>
     <script>
-      /* card motion: every card's state is read from the scroll position on the current frame,
-         so a jump lands correct on the next frame instead of being left half-way */
+      /* the reveal of the education site: a card comes up once, when a sixth of it is on screen */
       (function () {
-        var cases = [];
-        var tick = 0;
-        function collect() {
-          cases = [].slice.call(document.querySelectorAll('#work .case'));
+        var CARDS = '#work .case';
+        function show(el) { el.classList.add('mx-in'); }
+        function start() {
+          var cards = [].slice.call(document.querySelectorAll(CARDS));
+          if (!cards.length) return false;
+          if (!('IntersectionObserver' in window)) { cards.forEach(show); return true; }
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              show(e.target);
+              io.unobserve(e.target);
+            });
+          }, { threshold: 0.15 });
+          cards.forEach(function (c) { io.observe(c); });
+          return true;
         }
-        function paint() {
-          tick = 0;
-          if (!cases.length) collect();
-          if (!cases.length) return;
-          var vh = window.innerHeight || 800;
-          for (var i = 0; i < cases.length; i++) {
-            var body = cases[i].querySelector('.case-inner');
-            if (!body) continue;
-            var next = cases[i + 1];
-            var c = 0;
-            if (next) {
-              var nt = next.getBoundingClientRect().top;
-              c = (vh - nt) / vh;
-              c = c < 0 ? 0 : (c > 1 ? 1 : c);
-            }
-            /* one source for the card body: written every frame, never left to another rule */
-            body.style.setProperty('transform', 'translate3d(0,0,0) scale(' + (1 - 0.05 * c).toFixed(4) + ')', 'important');
-            body.style.setProperty('opacity', (1 - 0.42 * c).toFixed(3), 'important');
-          }
+        if (!start()) {
+          var t = setInterval(function () { if (start()) clearInterval(t); }, 200);
         }
-        function kick() { if (!tick) tick = requestAnimationFrame(paint); }
-        window.addEventListener('scroll', kick, { passive: true });
-        window.addEventListener('resize', function () { collect(); kick(); }, { passive: true });
-        window.addEventListener('load', function () { collect(); kick(); });
-        document.addEventListener('scrollend', kick);
-        setInterval(kick, 150); /* safety net: any missed frame corrects itself */
-        var t = setInterval(function () {
-          if (document.querySelector('#work .case')) { collect(); clearInterval(t); kick(); }
-        }, 200);
       })();
     </script>
     <script>
