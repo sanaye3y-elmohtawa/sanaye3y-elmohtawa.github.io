@@ -31,24 +31,16 @@
         #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
         #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
       }
-      /* the cards sit in the normal flow: no pin, no stacking, one reveal as each one comes up */
-      #work .case.case.case { height: auto !important; min-height: 0 !important; }
+      /* the stack as the production site has it: each card pins, the next climbs over it */
+      #work .case.case.case { height: 220vh !important; min-height: 220vh !important; }
       #work .case .case-pin.case-pin.case-pin {
-        position: static !important; height: auto !important; max-height: none !important;
-        overflow: visible !important; transform: none !important; opacity: 1 !important;
-        box-shadow: none !important;
+        position: sticky !important; top: 0 !important;
+        height: 100svh !important; max-height: 100svh !important;
+        overflow: hidden !important;
+        transform: none !important; opacity: 1 !important;
       }
-      #work .case .case-inner.case-inner {
-        transform: none !important; opacity: 1 !important; clip-path: none !important;
-      }
-      #work .case.case.case {
-        opacity: 0; transform: translateY(22px);
-        transition: opacity .7s ease, transform .7s ease;
-      }
-      #work .case.case.case.mx-in { opacity: 1; transform: none; }
-      @media (prefers-reduced-motion: reduce) {
-        #work .case.case.case { opacity: 1 !important; transform: none !important; transition: none !important; }
-      }
+      /* the card body moves with its own entry progress, exactly as the production site does */
+      #work .case .case-inner.case-inner { transform-origin: 0 50% !important; will-change: transform, opacity; }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
@@ -73,27 +65,34 @@
     <script defer src="./motion.js"></script>
     <script defer src="./assets/9-work-hero-main.js?v=n100"></script>
     <script>
-      /* the reveal of the education site: a card comes up once, when a sixth of it is on screen */
+      /* the card body's state is read from the scroll position on the current frame:
+         p = how far the card has come up the screen, 0 at the bottom edge and 1 when it fills it */
       (function () {
-        var CARDS = '#work .case';
-        function show(el) { el.classList.add('mx-in'); }
-        function start() {
-          var cards = [].slice.call(document.querySelectorAll(CARDS));
-          if (!cards.length) return false;
-          if (!('IntersectionObserver' in window)) { cards.forEach(show); return true; }
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              show(e.target);
-              io.unobserve(e.target);
-            });
-          }, { threshold: 0.15 });
-          cards.forEach(function (c) { io.observe(c); });
-          return true;
+        var cards = [], tick = 0;
+        function collect() { cards = [].slice.call(document.querySelectorAll('#work .case')); }
+        function paint() {
+          tick = 0;
+          if (!cards.length) collect();
+          var vh = window.innerHeight || 800;
+          for (var i = 0; i < cards.length; i++) {
+            var body = cards[i].querySelector('.case-inner');
+            if (!body) continue;
+            var p = (vh - cards[i].getBoundingClientRect().top) / vh;
+            p = p < 0 ? 0 : (p > 1 ? 1 : p);
+            body.style.setProperty('transform',
+              'translate3d(0,' + ((1 - p) * 70).toFixed(2) + 'px,0) scale(' + (0.97 + p * 0.03).toFixed(4) + ')', 'important');
+            body.style.setProperty('opacity', Math.min(1, Math.max(0.55, p * 4)).toFixed(3), 'important');
+          }
         }
-        if (!start()) {
-          var t = setInterval(function () { if (start()) clearInterval(t); }, 200);
-        }
+        function kick() { if (!tick) tick = requestAnimationFrame(paint); }
+        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('resize', function () { collect(); kick(); }, { passive: true });
+        window.addEventListener('load', function () { collect(); kick(); });
+        document.addEventListener('scrollend', kick);
+        setInterval(kick, 150); /* a missed frame corrects itself */
+        var t = setInterval(function () {
+          if (document.querySelector('#work .case')) { collect(); clearInterval(t); kick(); }
+        }, 200);
       })();
     </script>
     <script>
