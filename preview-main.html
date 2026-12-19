@@ -20,7 +20,6 @@
       /* header line: the mark and the portrait share one centre (measured on the education site) */
       #name #lk2 { margin-top: 3.5px !important; }
       #name .name-orange { scale: .857 !important; transform-origin: 0 0 !important; }
-      @media (max-width: 860px) { #work .case .case-inner { transform: none !important; } }
       /* the intro's two caption lines belong to the opening frame only: no floating over the portrait */
       html.mx-scrolled #name .open-titles,
       html.mx-scrolled #name .open-market,
@@ -72,10 +71,6 @@
           if (!cases.length) collect();
           if (!cases.length) return;
           var vh = window.innerHeight || 800;
-          var work = document.querySelector('#work');
-          if (!work) return;
-          var wr = work.getBoundingClientRect();
-          if (wr.bottom < -vh || wr.top > vh * 2) return; /* far from the cards: nothing to paint */
           for (var i = 0; i < cases.length; i++) {
             var body = cases[i].querySelector('.case-inner');
             if (!body) continue;
@@ -86,11 +81,8 @@
               c = (vh - nt) / vh;
               c = c < 0 ? 0 : (c > 1 ? 1 : c);
             }
-            if (c < 0.001) {
-              if (body.style.transform) { body.style.removeProperty('transform'); body.style.removeProperty('opacity'); }
-              continue;
-            }
-            body.style.setProperty('transform', 'scale(' + (1 - 0.05 * c).toFixed(4) + ')', 'important');
+            /* one source for the card body: written every frame, never left to another rule */
+            body.style.setProperty('transform', 'translate3d(0,0,0) scale(' + (1 - 0.05 * c).toFixed(4) + ')', 'important');
             body.style.setProperty('opacity', (1 - 0.42 * c).toFixed(3), 'important');
           }
         }
