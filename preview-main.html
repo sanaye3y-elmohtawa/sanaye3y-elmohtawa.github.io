@@ -569,10 +569,13 @@
             p = Math.max(0, Math.min(panels.length - 1, p));
             panels.forEach(function (el, i) {
               var d = p - i;
-              var a = 1 - Math.abs(d) * 1.45;
+              var ad = Math.abs(d);
+              /* one skill at a time: fully read, then fade out before the next fades in */
+              var a = (0.56 - ad) / 0.26;
               a = a < 0 ? 0 : (a > 1 ? 1 : a);
+              a = a * a * (3 - 2 * a);
               el.style.opacity = a.toFixed(3);
-              el.style.setProperty('--sh', (d * 26).toFixed(1) + 'px');
+              el.style.setProperty('--sh', (d * 18).toFixed(1) + 'px');
             });
             var near = Math.round(p);
             dots.forEach(function (dt, i) { dt.classList.toggle('on', i === near); });
