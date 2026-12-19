@@ -34,23 +34,23 @@
       /* no zoom arrow on the portrait in "what I bring to the table" */
       #caps .caps-cta-arrow, #caps .caps-cta .caps-cta-arrow { display: none !important; }
       /* the six skills sit in blocks around the portrait, joined to it by lines */
+      #caps { padding-top: 76px !important; padding-bottom: 52px !important; }
       #caps .caps-wrap { display: block !important; }
       .mx-skills { display: grid; grid-template-columns: minmax(0,1fr) clamp(230px, 26vw, 300px) minmax(0,1fr);
         column-gap: 64px; align-items: center; }
       .mx-sk-col { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
       .mx-sk-col .cap { position: relative; padding: 15px 17px; border: 1px solid rgba(247,244,239,.14);
         border-radius: 14px; background: rgba(247,244,239,.035); }
-      .mx-sk-l .cap { text-align: right; }
-      .mx-sk-r .cap { text-align: left; }
+      .mx-sk-l .cap, .mx-sk-r .cap { text-align: left; }
       .mx-sk-col .cap h3 { margin: 4px 0 7px; }
-      .mx-sk-col .cap p { font-size: 14.2px; line-height: 1.5; }
-      .mx-sk-l .cap:after, .mx-sk-r .cap:after { content: ""; position: absolute; top: 50%; height: 1px; width: 64px; }
+      .mx-sk-col .cap p { font-size: 14.2px; line-height: 1.5; text-wrap: pretty; hyphens: none; }
+      .mx-sk-l .cap:after, .mx-sk-r .cap:after { content: ""; position: absolute; top: 50%; height: 1px; width: 64px; transform: translateY(-50%); }
       .mx-sk-l .cap:after { right: -64px; background: linear-gradient(90deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
       .mx-sk-r .cap:after { left: -64px; background: linear-gradient(270deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
       .mx-sk-l .cap:before, .mx-sk-r .cap:before { content: ""; position: absolute; top: 50%; width: 7px; height: 7px;
         border-top: 2px solid #c9773f; border-right: 2px solid #c9773f; }
-      .mx-sk-l .cap:before { right: -68px; transform: translateY(-50%) rotate(45deg); }
-      .mx-sk-r .cap:before { left: -68px; transform: translateY(-50%) rotate(-135deg); }
+      .mx-sk-l .cap:before { right: -64px; transform: translateY(-50%) rotate(45deg); }
+      .mx-sk-r .cap:before { left: -64px; transform: translateY(-50%) rotate(-135deg); }
       #caps .mx-sk-mid { display: flex; justify-content: center; }
       #caps .caps-wrap .mx-sk-mid .caps-cta { flex: 0 0 auto !important; display: block !important; width: 100% !important;
         max-width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; align-self: center !important;
@@ -65,13 +65,17 @@
         .mx-sk-col { gap: 14px; }
         .mx-sk-l .cap, .mx-sk-r .cap { text-align: left; }
         #caps .mx-sk-mid { padding: 46px 0; }
+        #caps { padding-top: 56px !important; padding-bottom: 36px !important; }
+        .mx-sk-col .cap:after, .mx-sk-col .cap:before { display: none; }
+        .mx-sk-l .cap:last-child:after, .mx-sk-l .cap:last-child:before,
+        .mx-sk-r .cap:first-child:after, .mx-sk-r .cap:first-child:before { display: block; }
         .mx-sk-l .cap:last-child:after { content: ""; position: absolute; left: 50%; bottom: -46px; top: auto; width: 2px;
           height: 46px; transform: translateX(-50%); background: linear-gradient(180deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
-        .mx-sk-l .cap:last-child:before { content: ""; position: absolute; left: 50%; bottom: -15px; top: auto; width: 7px; height: 7px;
+        .mx-sk-l .cap:last-child:before { content: ""; position: absolute; left: 50%; bottom: -46px; top: auto; width: 7px; height: 7px;
           transform: translateX(-50%) rotate(135deg); }
         .mx-sk-r .cap:first-child:after { content: ""; position: absolute; left: 50%; top: -46px; width: 2px; height: 46px;
           transform: translateX(-50%); background: linear-gradient(0deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
-        .mx-sk-r .cap:first-child:before { content: ""; position: absolute; left: 50%; top: -15px; width: 7px; height: 7px;
+        .mx-sk-r .cap:first-child:before { content: ""; position: absolute; left: 50%; top: -46px; width: 7px; height: 7px;
           transform: translateX(-50%) rotate(-45deg); }
       }
       /* the closing lines of a case's result read as connected blocks, not as plain lines */
