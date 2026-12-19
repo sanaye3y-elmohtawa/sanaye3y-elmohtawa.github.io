@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <title>Preview — visual system</title>
-    <!-- preview version: n145 -->
+    <!-- preview version: n146 -->
     <meta name="robots" content="noindex">
     <meta name="description" content="Mustafa Mahmoud, صنايعي المحتوى. Content strategist, content marketer and content lead: 5+ years across the Egyptian, Gulf and global markets, 40+ brands." />
     <meta property="og:type" content="website" />
@@ -68,7 +68,9 @@
       #caps .caps-wrap { display: block !important; }
       /* the post strip starts at the first post, level with the case title: centred overflow
          eats the left side and leaves it unreachable. The right side keeps its bleed. */
-      html body #work .case-samples { justify-content: flex-start !important; }
+      html body #work .case-samples { justify-content: flex-start !important;
+        scrollbar-width: none !important; -ms-overflow-style: none !important; }
+      html body #work .case-samples::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
       /* C: the section's old portrait card leaves the page. The DOM removal in the script is the real fix;
          this rule keeps it gone if the app ever paints it again. */
       html.mx-c #caps .caps-wrap,
