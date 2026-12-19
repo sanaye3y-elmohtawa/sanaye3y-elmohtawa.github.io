@@ -33,6 +33,26 @@
       }
       /* no zoom arrow on the portrait in "what I bring to the table" */
       #caps .caps-cta-arrow, #caps .caps-cta .caps-cta-arrow { display: none !important; }
+      /* the closing lines of a case's result read as connected blocks, not as plain lines */
+      .mx-flow { display: flex; flex-direction: column; margin: 16px 0 0;
+        --mx-accent: var(--accent, #b23a1e); --mx-num: #14110f;
+        --mx-bd: rgba(20,17,15,.10); --mx-bg: rgba(20,17,15,.035); --mx-line: rgba(178,58,30,.7); }
+      .cm-dark .mx-flow { --mx-accent: #e2683f; --mx-num: #ffffff;
+        --mx-bd: rgba(255,255,255,.17); --mx-bg: rgba(255,255,255,.055); --mx-line: rgba(226,104,63,.75); }
+      .mx-fb { position: relative; margin: 0; padding: 12px 14px; border: 1px solid var(--mx-bd);
+        border-radius: 12px; background: var(--mx-bg); font-size: 15px; line-height: 1.55; }
+      .mx-fb + .mx-fb { margin-top: 32px; }
+      .mx-fb + .mx-fb:before { content: ""; position: absolute; left: 19px; top: -32px; height: 32px; width: 2px;
+        background: linear-gradient(180deg, rgba(178,58,30,.22), var(--mx-line)); }
+      .cm-dark .mx-fb + .mx-fb:before { background: linear-gradient(180deg, rgba(226,104,63,.28), var(--mx-line)); }
+      .mx-fb + .mx-fb:after { content: ""; position: absolute; left: 15px; top: -9px; width: 8px; height: 8px;
+        border-right: 2px solid var(--mx-accent); border-bottom: 2px solid var(--mx-accent); transform: rotate(45deg); }
+      .mx-fb-k { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .18em;
+        text-transform: uppercase; color: var(--mx-accent); margin-bottom: 6px; }
+      .mx-fb-v { display: block; }
+      .mx-num { font-weight: 700; color: var(--mx-num); font-variant-numeric: tabular-nums;
+        font-size: 1.06em; letter-spacing: -.01em; }
+      .mx-hide { display: none !important; }
       /* the education site's own card rules, with the same declarations, so the computed values match */
       #work .case.case {
         position: relative !important; top: 0 !important;
@@ -139,6 +159,89 @@
         var t = setInterval(function () {
           if (document.querySelector('#work .case')) { collect(); clearInterval(t); kick(); }
         }, 200);
+      })();
+    </script>
+    <script>
+      /* the closing lines of every case's result become connected blocks: same words, same order */
+      (function () {
+        var MAP = [
+          { t: /^We gave six projects,/, segs: ['We gave six projects,', 'Sports City, Crowne Plaza, Batumi Resort, Capital Tower, Diamond and Retaj Village,', 'one clear story each.'] },
+          { t: /^We built ELIDEX/, segs: ['We built ELIDEX\u2019s verbal direction', 'and carried it into live posts, design, editing and media buying.'] },
+          { t: /^We turned customer pain points/, segs: ['We turned customer pain points, emotional triggers, seasonal needs and product use cases', 'into live posts for the brand.'] }
+        ];
+        function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function nums(s) {
+          return esc(s).replace(/\d[\d,]*(?:\.\d+)?(?:K|M|B)?%?\+?/g, function (m) { return '<b class="mx-num">' + m + '</b>'; });
+        }
+        function split(txt) {
+          var k;
+          for (k = 0; k < MAP.length; k++) { if (MAP[k].t.test(txt) && MAP[k].segs.join(' ') === txt) return MAP[k].segs.slice(); }
+          var out = [];
+          txt.split(/(?<=\.)\s+(?=[A-Z\u2018\u201c"'(])/).forEach(function (s) {
+            if (out.length && (s.length < 25 || out[out.length - 1].length < 25)) out[out.length - 1] += ' ' + s;
+            else out.push(s);
+          });
+          var res = [];
+          out.forEach(function (s) {
+            var m = s.match(/^(.*?),\s+(with|so|and|which|where|plus|while|then|but)\s+/);
+            if (m && m[1].length >= 25 && s.length - m[1].length >= 25) { res.push(m[1] + ','); res.push(s.slice(m[1].length + 2)); }
+            else res.push(s);
+          });
+          return res;
+        }
+        function build(ov) {
+          try {
+            var old = ov.querySelector('.mx-flow');
+            if (old && old.parentNode) old.parentNode.removeChild(old);
+            var cols = ov.querySelectorAll('.cm-content .case-body > .col');
+            var res = cols[cols.length - 1];
+            if (!res) return;
+            var ps = [].slice.call(res.querySelectorAll(':scope > p'));
+            ps.forEach(function (p) { p.classList.remove('mx-hide'); });
+            if (!ps.length) return;
+            var flow = document.createElement('div');
+            flow.className = 'mx-flow';
+            ps.forEach(function (p) {
+              split(p.textContent).forEach(function (seg) {
+                var b = document.createElement('div');
+                b.className = 'mx-fb';
+                var m = seg.match(/^([^:]{2,48}):\s/);
+                if (m) {
+                  var i = m[1].length + 1;
+                  b.innerHTML = '<span class="mx-fb-k">' + esc(seg.slice(0, i)) + '</span><span class="mx-fb-v">' + nums(seg.slice(i)) + '</span>';
+                } else {
+                  b.innerHTML = '<span class="mx-fb-v">' + nums(seg) + '</span>';
+                }
+                flow.appendChild(b);
+              });
+              p.classList.add('mx-hide');
+            });
+            res.appendChild(flow);
+          } catch (e) {
+            [].slice.call(ov.querySelectorAll('.mx-hide')).forEach(function (p) { p.classList.remove('mx-hide'); });
+          }
+        }
+        function top() {
+          var all = [].slice.call(document.querySelectorAll('.cm-overlay'));
+          return all.length ? all[all.length - 1] : null;
+        }
+        function queue() {
+          setTimeout(function () { var ov = top(); if (ov) build(ov); }, 500);
+          setTimeout(function () { var ov = top(); if (ov) build(ov); }, 1500);
+        }
+        document.addEventListener('click', function (e) {
+          var el = e.target;
+          while (el && el !== document) { if (el.classList && el.classList.contains('cm-btn')) { queue(); return; } el = el.parentNode; }
+        }, true);
+        new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              var n = added[j];
+              if (n.nodeType === 1 && (n.classList && n.classList.contains('cm-overlay') || (n.querySelector && n.querySelector('.cm-overlay')))) { queue(); return; }
+            }
+          }
+        }).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
     <script>
