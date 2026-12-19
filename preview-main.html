@@ -31,16 +31,24 @@
         #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
         #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
       }
-      /* the stack as the production site has it: each card pins, the next climbs over it */
-      #work .case.case.case { height: 220vh !important; min-height: 220vh !important; }
+      /* the stack exactly as the education site has it: the card pins, the next climbs over it */
+      #work, #work .case.case.case { overflow: visible !important; }
+      #work .case.case.case { height: 155svh !important; min-height: 155svh !important; }
       #work .case .case-pin.case-pin.case-pin {
         position: sticky !important; top: 0 !important;
         height: 100svh !important; max-height: 100svh !important;
         overflow: hidden !important;
         transform: none !important; opacity: 1 !important;
+        background: #f7f4ef !important;
       }
-      /* the card body moves with its own entry progress, exactly as the production site does */
-      #work .case .case-inner.case-inner { transform-origin: 0 50% !important; will-change: transform, opacity; }
+      /* the card body sits still, exactly as on the education site: no scroll-driven transform at all */
+      #work .case .case-inner.case-inner {
+        transform: translate3d(0,70px,0) scale(.97) !important;
+        transform-origin: 50% 0 !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+        will-change: auto !important;
+      }
     </style>
     <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
@@ -65,34 +73,28 @@
     <script defer src="./motion.js"></script>
     <script defer src="./assets/9-work-hero-main.js?v=n100"></script>
     <script>
-      /* the card body's state is read from the scroll position on the current frame:
-         p = how far the card has come up the screen, 0 at the bottom edge and 1 when it fills it */
+      /* the site's own script writes a per-frame transform on the card body; the education site keeps it
+         still, so the card body's own style is cleared and the CSS value stays the only one */
       (function () {
-        var cards = [], tick = 0;
-        function collect() { cards = [].slice.call(document.querySelectorAll('#work .case')); }
-        function paint() {
-          tick = 0;
-          if (!cards.length) collect();
-          var vh = window.innerHeight || 800;
-          for (var i = 0; i < cards.length; i++) {
-            var body = cards[i].querySelector('.case-inner');
-            if (!body) continue;
-            var p = (vh - cards[i].getBoundingClientRect().top) / vh;
-            p = p < 0 ? 0 : (p > 1 ? 1 : p);
-            body.style.setProperty('transform',
-              'translate3d(0,' + ((1 - p) * 70).toFixed(2) + 'px,0) scale(' + (0.97 + p * 0.03).toFixed(4) + ')', 'important');
-            body.style.setProperty('opacity', Math.min(1, Math.max(0.55, p * 4)).toFixed(3), 'important');
-          }
+        function strip(el) {
+          if (el.style.transform) el.style.removeProperty('transform');
+          if (el.style.opacity) el.style.removeProperty('opacity');
         }
-        function kick() { if (!tick) tick = requestAnimationFrame(paint); }
-        window.addEventListener('scroll', kick, { passive: true });
-        window.addEventListener('resize', function () { collect(); kick(); }, { passive: true });
-        window.addEventListener('load', function () { collect(); kick(); });
-        document.addEventListener('scrollend', kick);
-        setInterval(kick, 150); /* a missed frame corrects itself */
-        var t = setInterval(function () {
-          if (document.querySelector('#work .case')) { collect(); clearInterval(t); kick(); }
-        }, 200);
+        function arm() {
+          var bodies = [].slice.call(document.querySelectorAll('#work .case .case-inner'));
+          if (!bodies.length) return false;
+          bodies.forEach(function (el) {
+            if (el.__mxGuard) { strip(el); return; }
+            el.__mxGuard = new MutationObserver(function () { strip(el); });
+            el.__mxGuard.observe(el, { attributes: true, attributeFilter: ['style'] });
+            strip(el);
+          });
+          return true;
+        }
+        if (!arm()) { var t = setInterval(function () { if (arm()) clearInterval(t); }, 200); }
+        window.addEventListener('scroll', function () {
+          [].slice.call(document.querySelectorAll('#work .case .case-inner')).forEach(strip);
+        }, { passive: true });
       })();
     </script>
     <script>
