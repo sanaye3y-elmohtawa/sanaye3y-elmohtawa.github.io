@@ -516,6 +516,15 @@
       /* C: scroll-driven. The portrait stays; one skill at a time fades through as the page scrolls. */
       (function () {
         var IMG = '/assets/mustafa-portrait-table.jpg';
+        /* the six skills: one source, so a new version of the copy is a one-place swap */
+        var SKILLS = [
+          { n: '01', t: 'Strategy', p: "Before creating content, I need to know where the business is going, who it's trying to reach, and what's standing in the way. That's where I build the content strategy." },
+          { n: '02', t: 'Copywriting', p: "I turn briefs, ideas, and product features into words people can understand, connect with, and act on — whether it's a brand story, a social post, or a sales message." },
+          { n: '03', t: 'Storytelling', p: "Every brand has something worth telling. I find the angle that makes people care, then shape it into a story they want to follow." },
+          { n: '04', t: 'Verbal Identity', p: "I define how a brand speaks — its tone, language, and personality — so it sounds like the same brand across every touchpoint." },
+          { n: '05', t: 'Creative Direction', p: "I take an idea beyond the words, shaping how it should look, feel, and come to life through visuals and content formats." },
+          { n: '06', t: 'Content Leadership', p: "I can take ownership of the bigger picture: bringing people together, setting the direction, managing the workflow, and making sure the work gets done right." }
+        ];
         function build() {
           var sec = document.querySelector('#caps');
           if (!sec) return false;
@@ -526,10 +535,7 @@
           if (!grid) return false;
           var caps = [].slice.call(grid.children).filter(function (n) { return n.classList && n.classList.contains('cap'); });
           if (caps.length !== 6) return false;
-          var data = caps.map(function (c) {
-            var n = c.querySelector('.cap-n'), h = c.querySelector('h3'), p = c.querySelector('p');
-            return { n: n ? n.textContent.trim() : '', t: h ? h.textContent.trim() : '', p: p ? p.textContent.trim() : '' };
-          });
+          var data = SKILLS;
           var scroller = document.createElement('div'); scroller.className = 'mxC-scroll';
           var stage = document.createElement('div'); stage.className = 'mxC-stage';
           var img = document.createElement('img'); img.className = 'mxC-img'; img.src = IMG; img.alt = ''; img.setAttribute('aria-hidden', 'true');
