@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <title>Preview — visual system</title>
-    <!-- preview version: n141 -->
+    <!-- preview version: n142 -->
     <meta name="robots" content="noindex">
     <meta name="description" content="Mustafa Mahmoud, صنايعي المحتوى. Content strategist, content marketer and content lead: 5+ years across the Egyptian, Gulf and global markets, 40+ brands." />
     <meta property="og:type" content="website" />
@@ -42,8 +42,9 @@
       .mxC-fig::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
         width: 74%; height: 62%; pointer-events: none;
         background: radial-gradient(closest-side, rgba(232,160,80,.10), rgba(232,160,80,.03) 55%, rgba(232,160,80,0) 100%); }
+      /* the cut portrait: never cropped. contain keeps its own ratio inside the figure box */
       .mxC-img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-        height: 100%; width: auto; max-width: none; }
+        width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 50%; }
       .mxC-copy { position: relative; flex: 0 0 auto; height: 27vh; text-align: center; }
       .mxC-copy::before { content: ''; position: absolute; left: 50%; top: 0; width: 58px; height: 2px;
         transform: translateX(-50%); background: var(--mx-accent); opacity: 1; }
