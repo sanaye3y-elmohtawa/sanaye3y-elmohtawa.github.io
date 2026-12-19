@@ -427,5 +427,50 @@
         }, 200);
       })();
     </script>
+    <script>
+      /* preview only: case 06 (Super Car Care) carries Mustafa's new copy — the result and the lesson only.
+         Everything else in that case stays as it is. */
+      (function () {
+        var RESULT = 'The work went beyond creating engaging posts. Through more relevant offers and customer-focused communication, we helped drive a significant increase in sales. At the same time, we built a stronger social media presence for the brand and developed a valuable collection of digital assets that gave Super Car Care a more consistent and recognizable identity online.';
+        var LESSON = [
+          "Premium positioning isn't built by repeatedly calling a service premium.",
+          "It's built by showing customers the difference that quality makes \u2014 through the details they experience, the problems they face, and the care their cars receive."
+        ];
+        function patch() {
+          var ovs = [].slice.call(document.querySelectorAll('.cm-overlay'));
+          if (!ovs.length) return;
+          var ov = ovs[ovs.length - 1];
+          var name = ov.querySelector('.cm-name');
+          if (!name || name.textContent.replace(/\s+/g, ' ').trim() !== 'Super Car Care') return;
+          if (ov.__sccDone) return;
+          var cols = ov.querySelectorAll('.cm-content .case-body > .col');
+          var res = cols[cols.length - 1];
+          if (res) {
+            var ps = [].slice.call(res.querySelectorAll(':scope > p'));
+            if (ps.length) {
+              ps[0].textContent = RESULT;
+              for (var i = 1; i < ps.length; i++) { if (ps[i].parentNode) ps[i].parentNode.removeChild(ps[i]); }
+            }
+          }
+          var les = ov.querySelector('.case-lesson');
+          if (les) {
+            var lp = [].slice.call(les.querySelectorAll('p')).slice(1);
+            lp.forEach(function (p, idx) {
+              if (idx < LESSON.length) { p.textContent = LESSON[idx]; p.style.opacity = '1'; }
+              else if (p.parentNode) { p.parentNode.removeChild(p); }
+            });
+          }
+          ov.__sccDone = true;
+        }
+        function arm() { setTimeout(patch, 700); setTimeout(patch, 1400); setTimeout(patch, 2200); }
+        document.addEventListener('click', function (e) {
+          var el = e.target;
+          while (el && el !== document) {
+            if (el.classList && el.classList.contains('cm-btn')) { arm(); return; }
+            el = el.parentNode;
+          }
+        }, true);
+      })();
+    </script>
   </body>
 </html>
