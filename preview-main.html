@@ -38,16 +38,11 @@
       .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden;
         display: flex; flex-direction: column; justify-content: flex-end; }
       .mxC-fig { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 18px; }
+      .mxC-fig::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 74%; height: 62%; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(232,160,80,.10), rgba(232,160,80,.03) 55%, rgba(232,160,80,0) 100%); }
       .mxC-img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-        opacity: 1; filter: brightness(1.1) contrast(1.05) saturate(1.02);
-        -webkit-mask-image: radial-gradient(58% 54% at 50% 44%, #000 38%, rgba(0,0,0,.7) 60%, rgba(0,0,0,0) 86%);
-        mask-image: radial-gradient(58% 54% at 50% 44%, #000 38%, rgba(0,0,0,.7) 60%, rgba(0,0,0,0) 86%); }
-      .mxC-fig::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-        background:
-          radial-gradient(52% 50% at 50% 42%, rgba(20,17,15,0) 16%, rgba(20,17,15,.62) 42%, rgba(20,17,15,.94) 62%, #14110f 76%),
-          linear-gradient(to bottom, rgba(20,17,15,.5) 0%, rgba(20,17,15,0) 12%, rgba(20,17,15,0) 58%, rgba(20,17,15,.9) 90%, #14110f 100%); }
-      @media (min-width: 861px) { .mxC-img { height: 100%; width: auto; max-width: none; } }
-      @media (max-width: 860px) { .mxC-img { width: 112%; height: auto; max-width: none; } }
+        height: 100%; width: auto; max-width: none; }
       .mxC-copy { position: relative; flex: 0 0 auto; height: 33vh; text-align: center; }
       .mxC-copy::before { content: ''; position: absolute; left: 50%; top: 0; width: 58px; height: 2px;
         transform: translateX(-50%); background: var(--mx-accent); opacity: 1; }
@@ -510,7 +505,7 @@
     <script>
       /* C: scroll-driven. The portrait stays; one skill at a time fades through as the page scrolls. */
       (function () {
-        var IMG = '/assets/mustafa-portrait-table.jpg';
+        var IMG = '/assets/portrait-cut.png';
         /* the six skills: one source, so a new version of the copy is a one-place swap */
         var SKILLS = [
           { n: '01', t: 'Strategy', p: "Before creating content, I need to know where the business is going, who it's trying to reach, and what's standing in the way. That's where I build the content strategy." },
