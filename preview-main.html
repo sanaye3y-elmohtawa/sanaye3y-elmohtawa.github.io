@@ -35,41 +35,33 @@
       #caps .caps-cta-arrow, #caps .caps-cta .caps-cta-arrow { display: none !important; }
       /* C: the portrait holds still in the middle of the section and the six skills arrive one at a time */
       .mxC-scroll { position: relative; height: calc(6 * 100vh); }
-      .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-      .mxC-img { position: absolute; left: 50%; top: 50%; height: 84vh; width: auto; max-width: none;
-        transform: translate(-50%, -50%); opacity: .88;
-        -webkit-mask-image: radial-gradient(46% 48% at 50% 46%, #000 52%, rgba(0,0,0,0) 100%);
-        mask-image: radial-gradient(46% 48% at 50% 46%, #000 52%, rgba(0,0,0,0) 100%); }
-      .mxC-veil { position: absolute; inset: 0; pointer-events: none;
-        background:
-          radial-gradient(40% 30% at 50% 50%, rgba(20,17,15,.78), rgba(20,17,15,0) 100%),
-          radial-gradient(62% 62% at 50% 46%, rgba(20,17,15,.30), rgba(20,17,15,.96) 82%); }
-      .mxC-p { position: absolute; left: 0; right: 0; top: 50%; padding: 0 8vw; text-align: center;
-        pointer-events: none; opacity: 0; transform: translateY(calc(-50% + var(--sh, 0px)));
-        will-change: opacity, transform; }
+      .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: flex-end; }
+      .mxC-fig { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 18px; }
+      .mxC-img { position: absolute; left: 50%; top: 50%; height: 100%; width: auto; max-width: none;
+        transform: translate(-50%, -50%); opacity: 1;
+        filter: brightness(1.2) contrast(1.07) saturate(1.03);
+        -webkit-mask-image: radial-gradient(48% 50% at 50% 44%, #000 28%, rgba(0,0,0,0) 76%);
+        mask-image: radial-gradient(48% 50% at 50% 44%, #000 28%, rgba(0,0,0,0) 76%); }
+      .mxC-fig::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(58% 58% at 50% 44%, rgba(20,17,15,0) 36%, rgba(20,17,15,.5) 64%, #14110f 90%); }
+      .mxC-copy { position: relative; flex: 0 0 auto; height: 33vh; text-align: center; }
+      .mxC-copy::before { content: ''; position: absolute; left: 50%; top: 0; width: 46px; height: 1px;
+        transform: translateX(-50%); background: var(--mx-accent); opacity: .8; }
+      .mxC-p { position: absolute; left: 0; right: 0; top: 26px; padding: 0 7vw; pointer-events: none;
+        opacity: 0; transform: translateY(var(--sh, 0px)); will-change: opacity, transform; }
       .mxC-p .n { display: block; font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(24px, 2.4vw, 32px); color: var(--mx-accent); margin-bottom: 8px; }
+        font-size: clamp(15px, 1.5vw, 19px); letter-spacing: .2em; color: var(--mx-accent); margin-bottom: 10px; }
       .mxC-p h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400;
-        font-size: clamp(34px, 5.4vw, 76px); line-height: 1.05; letter-spacing: -.01em;
-        color: #f7f4ef; margin: 0 0 16px; }
-      .mxC-p p { font-size: clamp(15px, 1.2vw, 19px); line-height: 1.6; color: #b6ada4;
-        margin: 0 auto; max-width: 32ch; text-wrap: pretty; }
-      .mxC-rail { position: absolute; right: 2.6vw; top: 50%; transform: translateY(-50%);
-        display: flex; flex-direction: column; gap: 11px; }
-      .mxC-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(247,244,239,.2);
-        transition: background .25s ease, transform .25s ease; }
-      .mxC-dot.on { background: var(--mx-accent); transform: scale(1.5); }
+        font-size: clamp(32px, 4.6vw, 62px); line-height: 1.05; letter-spacing: -.01em;
+        color: #f7f4ef; margin: 0 0 14px; }
+      .mxC-p p { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.6; color: #b6ada4;
+        margin: 0 auto; max-width: 44ch; text-wrap: pretty; }
       @media (max-width: 860px) {
-        .mxC-img { height: 60vh;
-          -webkit-mask-image: radial-gradient(62% 48% at 50% 40%, #000 54%, rgba(0,0,0,0) 100%);
-          mask-image: radial-gradient(62% 48% at 50% 40%, #000 54%, rgba(0,0,0,0) 100%); }
-        .mxC-veil { background:
-          radial-gradient(74% 34% at 50% 72%, rgba(20,17,15,.82), rgba(20,17,15,0) 100%),
-          radial-gradient(76% 52% at 50% 38%, rgba(20,17,15,.26), rgba(20,17,15,.97) 76%); }
-        .mxC-p { top: auto; bottom: 14vh; padding: 0 7vw; transform: translateY(var(--sh, 0px)); }
-        .mxC-p h3 { font-size: 36px; margin-bottom: 12px; }
-        .mxC-p p { font-size: 15.5px; max-width: 30ch; }
-        .mxC-rail { right: auto; left: 50%; top: auto; bottom: 26px; transform: translateX(-50%); flex-direction: row; }
+        .mxC-copy { height: 34vh; }
+        .mxC-p { top: 22px; padding: 0 6vw; }
+        .mxC-p h3 { font-size: 32px; margin-bottom: 12px; }
+        .mxC-p p { font-size: 15px; line-height: 1.55; max-width: 31ch; }
       }
       /* the six skills read as free typography beside the portrait, or as a design layer over it */
       #caps { padding-top: 72px !important; padding-bottom: 56px !important; }
@@ -538,26 +530,24 @@
           var data = SKILLS;
           var scroller = document.createElement('div'); scroller.className = 'mxC-scroll';
           var stage = document.createElement('div'); stage.className = 'mxC-stage';
+          var fig = document.createElement('div'); fig.className = 'mxC-fig';
           var img = document.createElement('img'); img.className = 'mxC-img'; img.src = IMG; img.alt = ''; img.setAttribute('aria-hidden', 'true');
-          var veil = document.createElement('div'); veil.className = 'mxC-veil';
-          stage.appendChild(img); stage.appendChild(veil);
+          fig.appendChild(img);
+          var copy = document.createElement('div'); copy.className = 'mxC-copy';
+          stage.appendChild(fig); stage.appendChild(copy);
           var panels = [];
-          var rail = document.createElement('div'); rail.className = 'mxC-rail';
           data.forEach(function (d) {
             var el = document.createElement('div'); el.className = 'mxC-p';
             var n = document.createElement('span'); n.className = 'n'; n.textContent = d.n;
             var h = document.createElement('h3'); h.textContent = d.t;
             var p = document.createElement('p'); p.textContent = d.p;
             el.appendChild(n); el.appendChild(h); el.appendChild(p);
-            stage.appendChild(el); panels.push(el);
-            var dot = document.createElement('i'); dot.className = 'mxC-dot'; rail.appendChild(dot);
+            copy.appendChild(el); panels.push(el);
           });
-          stage.appendChild(rail);
           scroller.appendChild(stage);
           grid.style.display = 'none';
           var cta = wrap.querySelector('.caps-cta'); if (cta) cta.style.display = 'none';
           sec.appendChild(scroller);
-          var dots = [].slice.call(rail.children);
           var ticking = false;
           function paint() {
             ticking = false;
@@ -575,10 +565,8 @@
               a = a < 0 ? 0 : (a > 1 ? 1 : a);
               a = a * a * (3 - 2 * a);
               el.style.opacity = a.toFixed(3);
-              el.style.setProperty('--sh', (d * 18).toFixed(1) + 'px');
+              el.style.setProperty('--sh', (d * 14).toFixed(1) + 'px');
             });
-            var near = Math.round(p);
-            dots.forEach(function (dt, i) { dt.classList.toggle('on', i === near); });
           }
           function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
           window.addEventListener('scroll', onScroll, { passive: true });
