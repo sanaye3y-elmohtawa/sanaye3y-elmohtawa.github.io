@@ -51,12 +51,13 @@
         border-top: 1.5px solid #c9773f; border-right: 1.5px solid #c9773f; transform: rotate(45deg); }
       .mxA .mx-sk-mid img { width: 100%; height: auto; display: block; }
 
-      .mxB { display: grid; grid-template-columns: minmax(0,44%) minmax(0,1fr);
-        gap: clamp(32px, 4vw, 64px); align-items: start; }
-      .mxB .mx-sk-mid { margin-left: calc(-1 * 6vw); }
-      .mxB .mx-sk-mid img { width: 100%; height: clamp(420px, 46vw, 560px); object-fit: cover;
-        object-position: 50% 32%; display: block; }
-      .mxB .mx-sk-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; row-gap: 34px; align-content: start; }
+      .mxB { display: flex; align-items: flex-start; gap: clamp(28px, 3.4vw, 56px); }
+      .mxB .mx-sk-mid { order: 1; flex: 0 0 42%; margin-left: calc(-1 * 6vw); }
+      .mxB .mx-sk-mid img { width: 100%; height: clamp(420px, 44vw, 540px); object-fit: cover;
+        object-position: 50% 30%; display: block; }
+      .mxB .mx-sk-list { order: 2; flex: 1 1 auto; min-width: 0; display: grid;
+        grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 2.4vw, 36px); row-gap: 34px; align-content: start; }
+      .mxB .cap { min-width: 0; }
       .mxB .cap { position: relative; opacity: 0; transform: translateY(12px);
         transition: opacity .5s ease, transform .5s ease; }
       .mxB .cap.in { opacity: 1; transform: none; }
