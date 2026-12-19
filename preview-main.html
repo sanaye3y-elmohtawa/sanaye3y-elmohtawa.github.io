@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <title>Preview — visual system</title>
+    <!-- preview version: n141 -->
     <meta name="robots" content="noindex">
     <meta name="description" content="Mustafa Mahmoud, صنايعي المحتوى. Content strategist, content marketer and content lead: 5+ years across the Egyptian, Gulf and global markets, 40+ brands." />
     <meta property="og:type" content="website" />
@@ -64,6 +65,12 @@
       /* the six skills read as free typography beside the portrait, or as a design layer over it */
       #caps { padding-top: 72px !important; padding-bottom: 56px !important; }
       #caps .caps-wrap { display: block !important; }
+      /* C: the section's old portrait card leaves the page. The DOM removal in the script is the real fix;
+         this rule keeps it gone if the app ever paints it again. */
+      html.mx-c #caps .caps-wrap,
+      html.mx-c #caps .caps-grid,
+      html.mx-c #caps .caps-cta,
+      html.mx-c #caps .caps-cta-arrow { display: none !important; }
       .mxA { display: grid; grid-template-columns: minmax(0,1fr) clamp(300px, 33vw, 420px);
         gap: clamp(40px, 5vw, 72px); align-items: start; }
       .mxA .mx-sk-list { display: flex; flex-direction: column; }
@@ -543,9 +550,29 @@
             copy.appendChild(el); panels.push(el);
           });
           scroller.appendChild(stage);
+          document.documentElement.classList.add('mx-c');
           grid.style.display = 'none';
           var cta = wrap.querySelector('.caps-cta'); if (cta) cta.style.display = 'none';
           sec.appendChild(scroller);
+          /* the old portrait card is removed from the page, not hidden: the cut portrait is the only image */
+          function dropOld() {
+            var s = document.querySelector('#caps'); if (!s) return;
+            [].slice.call(s.querySelectorAll('.caps-grid, .caps-cta, .caps-cta-arrow')).forEach(function (n) {
+              if (n.parentNode) { try { n.parentNode.removeChild(n); } catch (e) {} }
+            });
+            var w = s.querySelector('.caps-wrap');
+            if (w && !w.children.length && w.parentNode) { try { w.parentNode.removeChild(w); } catch (e) {} }
+          }
+          var RAWQ = (new URLSearchParams(location.search).get('skills') || 'c').toLowerCase();
+          if (RAWQ !== 'a' && RAWQ !== 'b') {
+            dropOld();
+            [250, 600, 1100, 1800, 2600, 3600, 5000].forEach(function (ms) { setTimeout(dropOld, ms); });
+            try {
+              var mo = new MutationObserver(function () { dropOld(); });
+              mo.observe(document.querySelector('#caps'), { childList: true, subtree: true });
+              setTimeout(function () { mo.disconnect(); }, 9000);
+            } catch (e) {}
+          }
           var ticking = false;
           function paint() {
             ticking = false;
