@@ -33,6 +33,47 @@
       }
       /* no zoom arrow on the portrait in "what I bring to the table" */
       #caps .caps-cta-arrow, #caps .caps-cta .caps-cta-arrow { display: none !important; }
+      /* the six skills sit in blocks around the portrait, joined to it by lines */
+      #caps .caps-wrap { display: block !important; }
+      .mx-skills { display: grid; grid-template-columns: minmax(0,1fr) clamp(230px, 26vw, 300px) minmax(0,1fr);
+        column-gap: 64px; align-items: center; }
+      .mx-sk-col { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+      .mx-sk-col .cap { position: relative; padding: 15px 17px; border: 1px solid rgba(247,244,239,.14);
+        border-radius: 14px; background: rgba(247,244,239,.035); }
+      .mx-sk-l .cap { text-align: right; }
+      .mx-sk-r .cap { text-align: left; }
+      .mx-sk-col .cap h3 { margin: 4px 0 7px; }
+      .mx-sk-col .cap p { font-size: 14.2px; line-height: 1.5; }
+      .mx-sk-l .cap:after, .mx-sk-r .cap:after { content: ""; position: absolute; top: 50%; height: 1px; width: 64px; }
+      .mx-sk-l .cap:after { right: -64px; background: linear-gradient(90deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
+      .mx-sk-r .cap:after { left: -64px; background: linear-gradient(270deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
+      .mx-sk-l .cap:before, .mx-sk-r .cap:before { content: ""; position: absolute; top: 50%; width: 7px; height: 7px;
+        border-top: 2px solid #c9773f; border-right: 2px solid #c9773f; }
+      .mx-sk-l .cap:before { right: -68px; transform: translateY(-50%) rotate(45deg); }
+      .mx-sk-r .cap:before { left: -68px; transform: translateY(-50%) rotate(-135deg); }
+      #caps .mx-sk-mid { display: flex; justify-content: center; }
+      #caps .caps-wrap .mx-sk-mid .caps-cta { flex: 0 0 auto !important; display: block !important; width: 100% !important;
+        max-width: 100% !important; height: auto !important; aspect-ratio: 4 / 5 !important; align-self: center !important;
+        border-radius: 20px !important; overflow: hidden !important; }
+      #caps .caps-wrap .mx-sk-mid .caps-cta img { width: 100% !important; height: 100% !important; display: block !important;
+        object-fit: cover !important; object-position: 50% 50% !important; }
+      @media (max-width: 860px) {
+        .mx-skills { display: flex !important; flex-direction: column; }
+        .mx-sk-l { order: 1; }
+        .mx-sk-mid { order: 2; }
+        .mx-sk-r { order: 3; }
+        .mx-sk-col { gap: 14px; }
+        .mx-sk-l .cap, .mx-sk-r .cap { text-align: left; }
+        #caps .mx-sk-mid { padding: 46px 0; }
+        .mx-sk-l .cap:last-child:after { content: ""; position: absolute; left: 50%; bottom: -46px; top: auto; width: 2px;
+          height: 46px; transform: translateX(-50%); background: linear-gradient(180deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
+        .mx-sk-l .cap:last-child:before { content: ""; position: absolute; left: 50%; bottom: -15px; top: auto; width: 7px; height: 7px;
+          transform: translateX(-50%) rotate(135deg); }
+        .mx-sk-r .cap:first-child:after { content: ""; position: absolute; left: 50%; top: -46px; width: 2px; height: 46px;
+          transform: translateX(-50%); background: linear-gradient(0deg, rgba(201,119,63,.12), rgba(201,119,63,.8)); }
+        .mx-sk-r .cap:first-child:before { content: ""; position: absolute; left: 50%; top: -15px; width: 7px; height: 7px;
+          transform: translateX(-50%) rotate(-45deg); }
+      }
       /* the closing lines of a case's result read as connected blocks, not as plain lines */
       .mx-flow { display: flex; flex-direction: column; margin: 16px 0 0;
         --mx-accent: var(--accent, #b23a1e); --mx-num: #14110f;
@@ -242,6 +283,37 @@
             }
           }
         }).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <script>
+      /* the skills sit in blocks around the portrait: same words, same order, nothing rewritten */
+      (function () {
+        var IMG = '/assets/mustafa-portrait-table.jpg';
+        function build() {
+          var wrap = document.querySelector('#caps .caps-wrap');
+          if (!wrap || wrap.querySelector('.mx-skills')) return;
+          var grid = wrap.querySelector('.caps-grid');
+          var cta = wrap.querySelector('.caps-cta');
+          if (!grid || !cta) return;
+          var caps = [].slice.call(grid.children).filter(function (n) { return n.classList && n.classList.contains('cap'); });
+          if (caps.length !== 6) return;
+          var mid = document.createElement('div'); mid.className = 'mx-sk-mid';
+          mid.appendChild(cta);
+          var l = document.createElement('div'); l.className = 'mx-sk-col mx-sk-l';
+          var r = document.createElement('div'); r.className = 'mx-sk-col mx-sk-r';
+          caps.slice(0, 3).forEach(function (c) { l.appendChild(c); });
+          caps.slice(3).forEach(function (c) { r.appendChild(c); });
+          var s = document.createElement('div'); s.className = 'mx-skills';
+          s.appendChild(l); s.appendChild(mid); s.appendChild(r);
+          grid.parentNode.removeChild(grid);
+          wrap.appendChild(s);
+          var img = cta.querySelector('img');
+          if (img) { img.src = IMG; img.removeAttribute('srcset'); }
+        }
+        build();
+        window.addEventListener('load', build);
+        var t = setInterval(build, 400);
+        setTimeout(function () { clearInterval(t); build(); }, 12000);
       })();
     </script>
     <script>
