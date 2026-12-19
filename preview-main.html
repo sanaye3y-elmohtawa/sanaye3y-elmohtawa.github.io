@@ -39,13 +39,13 @@
         display: flex; flex-direction: column; justify-content: flex-end; }
       .mxC-fig { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 18px; }
       .mxC-img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-        opacity: 1; filter: brightness(1.24) contrast(1.08) saturate(1.03);
-        -webkit-mask-image: radial-gradient(78% 74% at 50% 44%, #000 60%, rgba(0,0,0,.55) 80%, rgba(0,0,0,0) 100%);
-        mask-image: radial-gradient(78% 74% at 50% 44%, #000 60%, rgba(0,0,0,.55) 80%, rgba(0,0,0,0) 100%); }
+        opacity: 1; filter: brightness(1.1) contrast(1.05) saturate(1.02);
+        -webkit-mask-image: radial-gradient(58% 54% at 50% 44%, #000 38%, rgba(0,0,0,.7) 60%, rgba(0,0,0,0) 86%);
+        mask-image: radial-gradient(58% 54% at 50% 44%, #000 38%, rgba(0,0,0,.7) 60%, rgba(0,0,0,0) 86%); }
       .mxC-fig::after { content: ''; position: absolute; inset: 0; pointer-events: none;
         background:
-          linear-gradient(to bottom, rgba(20,17,15,.55) 0%, rgba(20,17,15,0) 16%, rgba(20,17,15,0) 62%, rgba(20,17,15,.75) 86%, #14110f 100%),
-          linear-gradient(to right, #14110f 0%, rgba(20,17,15,0) 12%, rgba(20,17,15,0) 88%, #14110f 100%); }
+          radial-gradient(52% 50% at 50% 42%, rgba(20,17,15,0) 16%, rgba(20,17,15,.62) 42%, rgba(20,17,15,.94) 62%, #14110f 76%),
+          linear-gradient(to bottom, rgba(20,17,15,.5) 0%, rgba(20,17,15,0) 12%, rgba(20,17,15,0) 58%, rgba(20,17,15,.9) 90%, #14110f 100%); }
       @media (min-width: 861px) { .mxC-img { height: 100%; width: auto; max-width: none; } }
       @media (max-width: 860px) { .mxC-img { width: 112%; height: auto; max-width: none; } }
       .mxC-copy { position: relative; flex: 0 0 auto; height: 33vh; text-align: center; }
