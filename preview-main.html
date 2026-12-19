@@ -45,7 +45,7 @@
         min-height: calc(100svh - 116px) !important;
         display: flex !important; align-items: center !important;
         overflow: hidden !important;
-        padding: calc(12 * var(--vh)) 0 !important;
+        padding: calc(12 * var(--vh)) clamp(30px, 4.4vw, 86px) !important;
         background: #f7f4ef !important;
         border-radius: 14px !important;
       }
@@ -59,7 +59,7 @@
       @media (max-width: 900px) {
         #work .case.case { height: calc(155 * var(--vh)) !important; }
         #work .case .case-pin.case-pin {
-          padding: calc(8 * var(--vh)) 6vw calc(3 * var(--vh)) !important;
+          padding: calc(8 * var(--vh)) clamp(30px, 4.4vw, 86px) calc(3 * var(--vh)) !important;
         }
       }
     </style>
