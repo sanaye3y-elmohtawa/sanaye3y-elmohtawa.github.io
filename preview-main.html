@@ -38,16 +38,17 @@
       .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden;
         display: flex; flex-direction: column; justify-content: flex-end; }
       .mxC-fig { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 18px; }
-      .mxC-img { position: absolute; left: 50%; top: 50%; height: 100%; width: auto; max-width: none;
-        transform: translate(-50%, -50%); opacity: 1;
-        filter: brightness(1.2) contrast(1.07) saturate(1.03);
-        -webkit-mask-image: radial-gradient(48% 50% at 50% 44%, #000 28%, rgba(0,0,0,0) 76%);
-        mask-image: radial-gradient(48% 50% at 50% 44%, #000 28%, rgba(0,0,0,0) 76%); }
+      .mxC-img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        opacity: 1; filter: brightness(1.22) contrast(1.08) saturate(1.03);
+        -webkit-mask-image: radial-gradient(62% 58% at 50% 46%, #000 46%, rgba(0,0,0,.85) 66%, rgba(0,0,0,0) 96%);
+        mask-image: radial-gradient(62% 58% at 50% 46%, #000 46%, rgba(0,0,0,.85) 66%, rgba(0,0,0,0) 96%); }
       .mxC-fig::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(58% 58% at 50% 44%, rgba(20,17,15,0) 36%, rgba(20,17,15,.5) 64%, #14110f 90%); }
+        background: radial-gradient(52% 52% at 50% 44%, rgba(20,17,15,0) 26%, rgba(20,17,15,.55) 56%, rgba(20,17,15,.96) 82%, #14110f 100%); }
+      @media (min-width: 861px) { .mxC-img { height: 100%; width: auto; max-width: none; } }
+      @media (max-width: 860px) { .mxC-img { width: 112%; height: auto; max-width: none; } }
       .mxC-copy { position: relative; flex: 0 0 auto; height: 33vh; text-align: center; }
-      .mxC-copy::before { content: ''; position: absolute; left: 50%; top: 0; width: 46px; height: 1px;
-        transform: translateX(-50%); background: var(--mx-accent); opacity: .8; }
+      .mxC-copy::before { content: ''; position: absolute; left: 50%; top: 0; width: 58px; height: 2px;
+        transform: translateX(-50%); background: var(--mx-accent); opacity: 1; }
       .mxC-p { position: absolute; left: 0; right: 0; top: 26px; padding: 0 7vw; pointer-events: none;
         opacity: 0; transform: translateY(var(--sh, 0px)); will-change: opacity, transform; }
       .mxC-p .n { display: block; font-family: Georgia, "Times New Roman", serif;
