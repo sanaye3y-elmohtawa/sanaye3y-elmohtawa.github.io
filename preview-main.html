@@ -314,8 +314,17 @@
           var img = cta.querySelector('img');
           if (img) { img.src = IMG; img.removeAttribute('srcset'); }
         }
+        function pad() {
+          var sec = document.querySelector('#caps');
+          if (!sec) return;
+          var m = window.innerWidth <= 860;
+          sec.style.setProperty('padding-top', m ? '56px' : '72px', 'important');
+          sec.style.setProperty('padding-bottom', m ? '32px' : '48px', 'important');
+        }
         build();
-        window.addEventListener('load', build);
+        pad();
+        window.addEventListener('resize', pad, { passive: true });
+        window.addEventListener('load', function () { build(); pad(); });
         var t = setInterval(build, 400);
         setTimeout(function () { clearInterval(t); build(); }, 12000);
       })();
