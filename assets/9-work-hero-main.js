@@ -1234,8 +1234,8 @@ var MX_NUM = {
   var tries = 0, iv = setInterval(function () { apply(); if (++tries > 30) clearInterval(iv); }, 500);
 })();
 
-/* ---- header motion v2: nothing docked at scroll 0; the hero mark and circle travel up
-   and settle in the top corners, then stay fixed. Replaces the intro tick above. ---- */
+/* ---- header motion v2: nothing docked at scroll 0; the hero mark and the circle travel up
+   with the scroll and settle in the top corners, then stay fixed. Replaces the intro tick. ---- */
 (function () {
   if (window.__hdrTick) return;
   var doc = document, S = { ready: false };
@@ -1245,17 +1245,42 @@ var MX_NUM = {
   function q(s) { return doc.querySelector(s); }
   function sp(el, k, v) { if (el) el.style.setProperty(k, v, 'important'); }
 
+  function layer() {
+    var L = doc.getElementById('hdr-layer');
+    if (!L) {
+      L = doc.createElement('div');
+      L.id = 'hdr-layer';
+      L.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:visible';
+      doc.body.appendChild(L);
+    }
+    var f = L.querySelector('figure.hdr-circle');
+    if (!f) {
+      f = doc.createElement('figure');
+      f.className = 'hdr-circle';
+      f.style.cssText = 'position:absolute;left:0;top:0;margin:0;padding:0;border:0;border-radius:50%;overflow:hidden;box-shadow:0 30px 70px rgba(20,17,15,.22);will-change:transform';
+      var im = doc.createElement('img');
+      im.src = '/assets/mustafa-portrait-orange.jpg';
+      im.alt = 'Mustafa Mahmoud';
+      im.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block';
+      f.appendChild(im);
+      L.appendChild(f);
+    }
+    return f;
+  }
+
   function measure() {
-    var h1 = q('#lk2 h1'), fig = q('#name .name-orange'), brand = q('.topbar .brand'), name = q('#name');
-    if (!h1 || !fig || !brand || !name) return false;
+    var h1 = q('#lk2 h1'), brand = q('.topbar .brand'), name = q('#name');
+    if (!h1 || !brand || !name) return false;
     var vw = cw(), vh = window.innerHeight;
     if (S.ready && S.vw === vw && S.vh === vh && S.h1 === h1) return true;
+    var site = q('#name .name-orange');
+    if (site) sp(site, 'display', 'none');
     var orig = q('#name .open-lockup h1');
-    S.vw = vw; S.vh = vh; S.h1 = h1; S.fig = fig; S.brand = brand; S.name = name;
+    S.vw = vw; S.vh = vh; S.h1 = h1; S.brand = brand; S.name = name;
+    S.fig = layer();
     S.mob = vw < 860;
     S.fs = orig ? (parseFloat(getComputedStyle(orig).fontSize) || 158) : (parseFloat(getComputedStyle(h1).fontSize) || 158);
-    var own = q('#lk2');
-    sp(own, 'transform', 'none');
+    sp(q('#lk2'), 'transform', 'none');
     sp(h1, 'font-size', S.fs.toFixed(2) + 'px');
     sp(h1, 'transform', 'none');
     sp(h1, 'transform-origin', '0 0');
@@ -1267,9 +1292,9 @@ var MX_NUM = {
     S.ex = (br.left + br.width / 2) - (S.ow * S.sEnd) / 2;
     S.ey = (br.top + br.height / 2) - (S.oh * S.sEnd) / 2 + (S.mob ? 18.5 : 4.5);
     S.c0 = S.mob ? 104 : 148;
-    S.cx0 = (S.vw - S.c0) / 2;
-    S.cy0 = Math.max(64, S.sy0 - (S.mob ? 24 : 30) - S.c0);
     S.c1 = 42;
+    S.cx0 = (S.vw - S.c0) / 2;
+    S.cy0 = Math.max(56, S.sy0 - (S.mob ? 24 : 30) - S.c0);
     S.cx1 = Math.round(S.vw * 0.06);
     S.cy1 = S.mob ? 26 : 12;
     S.ready = true;
@@ -1286,16 +1311,11 @@ var MX_NUM = {
     var sc = 1 + (S.sEnd - 1) * E;
     sp(h1, 'transform', 'translate3d(' + ((S.ex - S.sx) * E).toFixed(2) + 'px,' + ((S.ey - S.sy0) * E).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')');
     var cS = S.c0 + (S.c1 - S.c0) * Ec;
-    sp(fig, 'width', cS.toFixed(1) + 'px');
-    sp(fig, 'height', cS.toFixed(1) + 'px');
-    sp(fig, 'left', (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px');
-    sp(fig, 'top', (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px');
-    sp(fig, 'opacity', '1');
-    sp(fig, 'transform', 'none');
-    sp(fig, 'z-index', '60');
+    fig.style.width = cS.toFixed(1) + 'px';
+    fig.style.height = cS.toFixed(1) + 'px';
+    fig.style.transform = 'translate3d(' + (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px,' + (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px,0)';
     var box = h1.parentNode;
-    var pe = box.querySelector('p');
-    sp(pe, 'opacity', (1 - c01(sy / 120)).toFixed(3));
+    sp(box.querySelector('p'), 'opacity', (1 - c01(sy / 120)).toFixed(3));
     var caps = box.querySelectorAll('.lk-cap'), cf = 0.72 * (1 - c01((sy - 130) / 60));
     for (var i = 0; i < caps.length; i++) { sp(caps[i], 'transform', 'none'); sp(caps[i], 'opacity', cf.toFixed(3)); }
     var bgF = sm(c01((sy - 380) / 200)), a = (1 - bgF).toFixed(3);
@@ -1309,9 +1329,8 @@ var MX_NUM = {
   }
 
   window.__hdrTick = tick;
-  function kick() { tick(); }
-  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('scroll', tick, { passive: true });
   window.addEventListener('resize', function () { S.ready = false; tick(); });
-  doc.addEventListener('DOMContentLoaded', kick);
-  setTimeout(kick, 50); setTimeout(kick, 400); setTimeout(kick, 1200); setTimeout(kick, 2500);
+  doc.addEventListener('DOMContentLoaded', tick);
+  setTimeout(tick, 50); setTimeout(tick, 400); setTimeout(tick, 1200); setTimeout(tick, 2500);
 })();
